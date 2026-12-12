@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vibe Buddhism — The Art of Letting Code Go</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="analytics.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top"
+        ><svg viewBox="0 0 100 100" width="46" aria-hidden="true">
+          <defs>
+            <filter id="brush">
+              <feTurbulence baseFrequency=".17" numOctaves="3" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
+            </filter>
+          </defs>
+          <g id="enso" filter="url(#brush)" fill="currentColor">
+            <path
+              d="M81 22 C52 -13 0 14 6 58 S79 113 93 58 Q98 29 68 17 C108 49 73 91 42 79 C4 63 25 0 81 22 M75 16 C32 -9 -5 34 14 68 C-7 23 43 -5 75 16"
+            />
+          </g>
+          <circle cx="53" cy="48" r="8" fill="#bb5427" /></svg
+        >Vibe Buddhism</a
+      >
+      <nav>
+        <a href="#truth">Учение</a><a href="#path">Путь</a
+        ><a href="#wisdom">Мудрость</a><a href="#oracle">Оракул</a
+        ><a href="#founder">Основатель</a>
+      </nav>
+      <button id="sound" aria-label="Звук поющей чаши" aria-pressed="false">
+        <svg
+          width="25"
+          height="24"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        >
+          <path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4" /></svg
+        ><span>Звук выкл.</span></button
+      ><button id="menu" aria-label="Меню" aria-expanded="false">☰</button>
+    </header>
+    <main>
+      <div class="hero">
+        <img
+          src="zen.png"
+          alt="Монах медитирует перед дымящимся ноутбуком в горах"
+        />
+        <div class="copy">
+          <h1>VIBE<br />BUDDHISM</h1>
+          <em>The Art of Letting Code Go</em>
+          <div class="rule"></div>
+          <h3>Освободись от привязанности к исходному коду.</h3>
+          <p>
+            Истинное программное обеспечение возникает тогда, когда разработчик
+            перестаёт сопротивляться результатам генерации.
+          </p>
+          <div class="actions">
+            <a class="cta" href="#truth">Начать путь <span>→</span></a
+            ><button id="release">Отпустить проект</button>
+          </div>
+        </div>
+      </div>
+      <section id="truth">
+        <small>The Four Noble Truths</small>
+        <h2>
+          Четыре благородные истины<br />
+          вайбкодинга
+        </h2>
+        <div class="grid">
+          <article>
+            I
+            <h3>Разработка есть страдание</h3>
+            <p>
+              Любой программный продукт содержит ошибки. Даже если агент
+              утверждает обратное.
+            </p>
+          </article>
+          <article>
+            II
+            <h3>Причина страдания — привязанность</h3>
+            <p>
+              Привязанность к архитектуре, требованиям, данным и предсказуемому
+              поведению программы.
+            </p>
+          </article>
+          <article>
+            III
+            <h3>Освобождение возможно</h3>
+            <p>Перестань читать исходный код. Прими результат генерации.</p>
+          </article>
+          <article>
+            IV
+            <h3>Путь к освобождению</h3>
+            <p>
+              Сформулируй намерение. Передай его агенту. Дождись зелёных тестов.
+              Отпусти.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="path">
+        <small>The Eightfold Path</small>
+        <h2>Восьмеричный путь вайбкодера</h2>
+        <ol></ol>
+      </section>
+      <section id="wisdom">
+        <svg class="bamboo" viewBox="0 0 300 400" aria-hidden="true">
+          <g filter="url(#brush)" fill="#444633">
+            <path
+              d="M8 402L58 204L73 202L30 402M60 200L130 -5H139L74 199M68 210Q160 120 265 134Q157 119 68 201M145 145Q209 143 241 242Q185 170 145 145M122 156Q165 216 150 280Q127 210 122 156M191 134Q227 85 295 79Q241 122 191 134M202 134Q254 133 298 178Q244 165 202 134M96 98Q139 14 221 3Q154 38 96 98M96 96Q63 44 83 0Q99 49 96 96"
+            />
+          </g></svg
+        ><small>Zen Koans</small>
+        <h2>Мудрость мастера</h2>
+        <blockquote aria-live="polite"></blockquote>
+        <button aria-label="Предыдущее изречение" id="prev">←</button
+        ><output></output
+        ><button aria-label="Следующее изречение" id="next">→</button>
+      </section>
+      <section>
+        <small>Stages of Awakening</small>
+        <h2>Ступени просветления</h2>
+        <div class="grid">
+          <article>
+            一
+            <h3>Послушник</h3>
+            <p>Создал первый проект, не написав ни одной строки кода.</p>
+          </article>
+          <article>
+            二
+            <h3>Практикующий</h3>
+            <p>Научился принимать изменения, не читая их.</p>
+          </article>
+          <article>
+            三
+            <h3>Мастер</h3>
+            <p>
+              Способен объяснить любую ошибку недостаточной полнотой требований.
+            </p>
+          </article>
+          <article>
+            四
+            <h3>Просветлённый</h3>
+            <p>Не имеет ни исходного кода, ни данных, ни технического долга.</p>
+          </article>
+        </div>
+      </section>
+      <section id="oracle">
+        <small>Daily Practice</small>
+        <h2>Оракул вайбкодера</h2>
+        <label for="issue">Что тревожит твой разум?</label
+        ><select id="issue">
+          <option value="">Выбери проблему</option>
+        </select>
+        <blockquote aria-live="polite"></blockquote>
+      </section>
+      <section id="founder">
+        <small>Основатель учения</small>
+        <h2>Данил Ефимов</h2>
+        <p>
+          Мастер естественного интеллекта. Практикующий AI Engineering.
+          Исследователь границ делегирования ответственности искусственному
+          интеллекту.
+        </p>
+        <p>
+          Прошёл путь от самостоятельного написания программ до наблюдения за
+          тем, как их переписывает искусственный интеллект.
+        </p>
+        <p>
+          Обладает редкой способностью программировать даже при отсутствии
+          подписки на нейросеть.
+        </p>
+        <h3>Ожидаемое вознаграждение: 160 000 ₽.</h3>
+        <p>
+          К материальным благам не привязан, но предпочитает регулярное
+          поступление.
+        </p>
+      </section>
+      <section>
+        <svg viewBox="0 0 100 100" width="90"><use href="#enso" /></svg>
+        <h2>Обрети свободу от необходимости понимать собственный код.</h2>
+        <button class="cta" id="finish">Достичь просветления</button>
+      </section>
+    </main>
+    <footer>
+      VIBE BUDDHISM — a spiritual initiative by ROGA &amp; KOPYTA AI.
+      <p>Все ошибки временны. Технический долг вечен.</p>
+      Сайт является сатирическим художественным проектом, а не руководством по
+      инженерной практике или религиозным учением.
+      <div><button hidden id="privacy">Настройки аналитики</button></div>
+    </footer>
+    <aside id="consent" hidden aria-label="Настройки аналитики">
+      Разрешить Google Analytics использовать cookie для статистики посещений,
+      источников переходов и действий на сайте? Google получит сведения о
+      браузере, метках кампании и выбранных действиях. Реклама отключена. Выбор
+      сохраняется на 180 дней. Изменить его можно внизу страницы.
+      <a
+        href="https://policies.google.com/privacy?hl=ru"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Конфиденциальность Google</a
+      >
+      <p></p>
+      <button id="allow">Разрешить</button><button id="deny">Отказаться</button>
+    </aside>
+    <dialog>
+      <svg viewBox="0 0 100 100" width="80"><use href="#enso" /></svg>
+      <h3></h3>
+      <p></p>
+      <form method="dialog"><button>Вернуться</button></form>
+    </dialog>
+  </body>
+</html>

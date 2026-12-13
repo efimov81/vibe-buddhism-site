@@ -10,7 +10,13 @@ export default function (config) {
     md.normalizeLink = (href) =>
       normalize(/^\/(?!\/)/.test(href) ? base.pathname + href.slice(1) : href);
   });
+
+  config.setWatchJavaScriptDependencies(false);
+
+  config.addWatchTarget("site.ts", { resetConfig: true });
+  config.addWatchTarget("scripts/journey.ts", { resetConfig: true });
   config.addWatchTarget("client/");
+
   config.on("eleventy.before", () =>
     execFileSync(
       process.execPath,

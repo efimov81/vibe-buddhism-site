@@ -1,14 +1,18 @@
 import { element } from "./dom.js";
 const button = element("#menu");
 const menu = element("#navigation");
+
 element("header").classList.add("interactive");
+
 function toggleMenu(open: boolean) {
   menu.classList.toggle("open", open);
   button.setAttribute("aria-expanded", String(open));
   button.textContent = open ? "×" : "☰";
 }
+
 button.onclick = () => toggleMenu(!menu.classList.contains("open"));
 menu.onclick = () => toggleMenu(false);
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.classList.contains("open")) {
     toggleMenu(false);
@@ -22,4 +26,17 @@ if (
   ["#truth", "#path", "#wisdom", "#oracle", "#founder", "#top"].includes(location.hash)
 ) {
   location.replace(legacy.href + location.hash);
+}
+
+const backToTop = document.querySelector<HTMLAnchorElement>(".back-to-top");
+
+if (backToTop) {
+  const updateVisibility = () => {
+    backToTop.hidden = window.scrollY < window.innerHeight;
+  };
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  window.addEventListener("resize", updateVisibility);
+
+  updateVisibility();
 }

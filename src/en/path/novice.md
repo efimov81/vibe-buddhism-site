@@ -11,7 +11,7 @@ role: ""
 technologies: ["PHP", "MySQL"]
 focus: ["Server-side development", "Code organization"]
 experience: "Learned to distinguish what a program does from how its code is organized."
-image: "/assets/ascent.svg"
+image: "/assets/journey/novice.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: "The code works. Let the learning begin."
 relatedProjects: []

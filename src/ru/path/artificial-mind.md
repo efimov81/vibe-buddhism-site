@@ -11,7 +11,7 @@ role: ""
 technologies: ["AI Engineering", "AI Integration", "AI Automation"]
 focus: ["Эксперименты с агентами", "CDD Methodology", "Проверка результатов генерации"]
 experience: "Разделяю постановку задачи, генерацию решения и независимую проверку результата."
-image: "/assets/ascent.svg"
+image: "/assets/journey/artificial-mind.png"
 alt: "Тропа поднимается к вершине сквозь горную дымку"
 epigraph: "Агент сказал, что путь пройден. Мастер открыл браузер."
 relatedProjects: ["vibe-buddhism"]

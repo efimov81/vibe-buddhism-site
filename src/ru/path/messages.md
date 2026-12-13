@@ -11,14 +11,14 @@ role: ""
 technologies: ["SMS"]
 focus: ["SMS"]
 experience: ""
-image: "/assets/ascent.svg"
+image: "/assets/journey/messages.png"
 alt: "Тропа поднимается к вершине сквозь горную дымку"
 epigraph: "Море не интересуется архитектурой твоего корабля."
 relatedProjects: []
 relatedArticles: []
 seoTitle: "Море сообщений — Путь мастера"
 seoDescription: "Работа над SMS-проектом."
-draft: true
+draft: false
 ---
 
 Уточнить период, роль, задачи, ограничения, решения и полученный опыт.

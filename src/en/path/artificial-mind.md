@@ -11,7 +11,7 @@ role: ""
 technologies: ["AI Engineering", "AI Integration", "AI Automation"]
 focus: ["Agent experiments", "CDD Methodology", "Verification of generated work"]
 experience: "I separate specifying the task, generating a solution and independently verifying the outcome."
-image: "/assets/ascent.svg"
+image: "/assets/journey/artificial-mind.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: "The agent declared the journey complete. The master opened a browser."
 relatedProjects: ["vibe-buddhism"]

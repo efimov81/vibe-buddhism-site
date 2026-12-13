@@ -11,7 +11,7 @@ role: ""
 technologies: ["Angular"]
 focus: ["Frontend development", "Component architecture"]
 experience: "Learned to define component boundaries around interface behavior."
-image: "/assets/ascent.svg"
+image: "/assets/journey/garden.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: "The space between two stones belongs to the garden too."
 relatedProjects: []

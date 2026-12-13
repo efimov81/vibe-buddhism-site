@@ -11,7 +11,7 @@ role: ""
 technologies: ["AI Engineering", "AI Integration", "AI Automation"]
 focus: ["智能体实验", "CDD Methodology", "生成结果验证"]
 experience: "将任务定义、方案生成和独立验证分开处理。"
-image: "/assets/ascent.svg"
+image: "/assets/journey/artificial-mind.png"
 alt: "山径穿过薄雾，通往峰顶"
 epigraph: "智能体说路已走完。师父打开了浏览器。"
 relatedProjects: ["vibe-buddhism"]

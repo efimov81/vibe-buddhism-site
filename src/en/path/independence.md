@@ -11,14 +11,14 @@ role: ""
 technologies: []
 focus: ["Database design", "Architecture"]
 experience: ""
-image: "/assets/ascent.svg"
+image: "/assets/journey/independence.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: ""
 relatedProjects: []
 relatedArticles: []
 seoTitle: "The Path to Independence — The Master's Path"
 seoDescription: "Independent application development."
-draft: true
+draft: false
 ---
 
 Confirm dates, projects, stack and a design decision.

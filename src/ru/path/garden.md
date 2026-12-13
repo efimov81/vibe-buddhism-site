@@ -11,7 +11,7 @@ role: ""
 technologies: ["Angular"]
 focus: ["Frontend-разработка", "Компонентная архитектура"]
 experience: "Научился проводить границы между компонентами с учётом поведения интерфейса."
-image: "/assets/ascent.svg"
+image: "/assets/journey/garden.png"
 alt: "Тропа поднимается к вершине сквозь горную дымку"
 epigraph: "Между двумя камнями тоже есть часть сада."
 relatedProjects: []

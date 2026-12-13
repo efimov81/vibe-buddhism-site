@@ -11,14 +11,14 @@ role: ""
 technologies: []
 focus: ["Проектирование баз данных", "Архитектура"]
 experience: ""
-image: "/assets/ascent.svg"
+image: "/assets/journey/independence.png"
 alt: "Тропа поднимается к вершине сквозь горную дымку"
 epigraph: ""
 relatedProjects: []
 relatedArticles: []
 seoTitle: "Путь самостоятельности — Путь мастера"
 seoDescription: "Самостоятельная разработка приложений."
-draft: true
+draft: false
 ---
 
 Уточнить период, проекты, стек и пример архитектурного решения.

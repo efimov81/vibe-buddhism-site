@@ -11,7 +11,7 @@ role: ""
 technologies: ["Angular"]
 focus: ["前端开发", "组件架构"]
 experience: "学会依据界面行为划分组件边界。"
-image: "/assets/ascent.svg"
+image: "/assets/journey/garden.png"
 alt: "山径穿过薄雾，通往峰顶"
 epigraph: "两块石头之间的留白，也是庭园的一部分。"
 relatedProjects: []

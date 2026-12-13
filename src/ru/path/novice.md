@@ -11,7 +11,7 @@ role: ""
 technologies: ["PHP", "MySQL"]
 focus: ["Серверная разработка", "Организация кода"]
 experience: "Научился различать задачу программы и устройство кода, который её решает."
-image: "/assets/ascent.svg"
+image: "/assets/journey/novice.png"
 alt: "Тропа поднимается к вершине сквозь горную дымку"
 epigraph: "Код заработал. Теперь можно начать учиться."
 relatedProjects: []

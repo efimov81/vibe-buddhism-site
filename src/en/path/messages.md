@@ -11,14 +11,14 @@ role: ""
 technologies: ["SMS"]
 focus: ["SMS"]
 experience: ""
-image: "/assets/ascent.svg"
+image: "/assets/journey/messages.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: "The sea cares little for the architecture of your ship."
 relatedProjects: []
 relatedArticles: []
 seoTitle: "A Sea of Messages — The Master's Path"
 seoDescription: "Work on an SMS project."
-draft: true
+draft: false
 ---
 
 Confirm dates, role, tasks, constraints, decisions and lessons.

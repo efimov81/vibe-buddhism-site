@@ -11,7 +11,7 @@ role: ""
 technologies: []
 focus: ["团队开发", "跨专业协作"]
 experience: "学会考虑一个人的决定会怎样影响其他人的工作。"
-image: "/assets/ascent.svg"
+image: "/assets/journey/workshop.png"
 alt: "山径穿过薄雾，通往峰顶"
 epigraph: "匠人各有各的案台，造的却是同一座桥。"
 relatedProjects: []

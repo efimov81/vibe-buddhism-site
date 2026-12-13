@@ -11,7 +11,7 @@ role: ""
 technologies: []
 focus: ["Team development", "Coordination across disciplines"]
 experience: "Learned to consider how one specialist’s decisions affect the work of others."
-image: "/assets/ascent.svg"
+image: "/assets/journey/workshop.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: "Each craftsperson has a bench. They all share one bridge."
 relatedProjects: []

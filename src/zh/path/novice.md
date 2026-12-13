@@ -11,7 +11,7 @@ role: ""
 technologies: ["PHP", "MySQL"]
 focus: ["服务端开发", "代码组织"]
 experience: "学会区分程序要做的事与代码的组织方式。"
-image: "/assets/ascent.svg"
+image: "/assets/journey/novice.png"
 alt: "山径穿过薄雾，通往峰顶"
 epigraph: "代码跑通了，修行才刚刚开始。"
 relatedProjects: []

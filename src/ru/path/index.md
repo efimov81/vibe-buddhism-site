@@ -3,7 +3,7 @@ layout: "portfolio.njk"
 id: "path"
 lang: "ru"
 title: "Путь мастера"
-image: "/assets/ascent.svg"
+image: "/assets/journey/prologue.png"
 seoTitle: "Путь мастера — Vibe Buddhism"
 seoDescription: "Я Данил Ефимов. Мой путь начался с PHP и MySQL, прошёл через большие команды и разработку интерфейсов. Сегодня я исследую, какую часть инженерной работы можно доверить ИИ и как проверить результат."
 ---

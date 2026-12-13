@@ -24,7 +24,7 @@ layout: base.njk
     {% else %}
       <p>{{ seoDescription }}</p>
       {% for item in collections.all | listing(id,lang) %}
-        <article>
+        <article class="listing-card">
           <a href="{{ item.url | url }}">
             <img src="{{ item.data.image | url }}" alt="">
             <h2>{{ item.data.title | escape }}</h2>

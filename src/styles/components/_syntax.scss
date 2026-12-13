@@ -1,0 +1,35 @@
+.prose {
+  .token.comment,
+  .token.doctype,
+  .token.prolog {
+    color: #626156;
+    font-style: italic;
+  }
+
+  .token.keyword,
+  .token.tag,
+  .token.boolean,
+  .token.atrule {
+    color: #913812;
+  }
+
+  .token.string,
+  .token.attr-value,
+  .token.selector {
+    color: #385827;
+  }
+
+  .token.function,
+  .token.property,
+  .token.class-name,
+  .token.attr-name {
+    color: #285963;
+  }
+
+  .token.number,
+  .token.constant,
+  .token.variable,
+  .token.builtin {
+    color: #70406a;
+  }
+}

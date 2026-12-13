@@ -1,0 +1,48 @@
+@use "../abstracts/tokens" as t;
+
+dialog {
+  text-align: center;
+  position: relative;
+  background: t.$paper;
+  color: inherit;
+  border: 0;
+  width: min(90%, 560px);
+  padding: 55px 28px;
+}
+
+dialog::backdrop {
+  background: #29282180;
+  backdrop-filter: blur(8px);
+}
+
+dialog form button {
+  border-bottom: t.$action-border;
+}
+
+dialog p {
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog svg {
+    animation: spin 12s linear infinite;
+  }
+
+  dialog.release h3 {
+    animation: fade 4s forwards;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+    transform: translateY(-28px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

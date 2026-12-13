@@ -1,0 +1,20 @@
+$mobile: 750px;
+$compact: 950px;
+$menu: 1100px;
+$narrow: 1270px;
+$header-layer: 2;
+$top-layer: 4;
+$consent-layer: 5;
+$paper: #faf5eb;
+$ink: #292821;
+$dark-rust: #853c1c;
+$divider: 1px solid var(--line);
+$serif: georgia, "Times New Roman", serif;
+$action-border: 1px solid #867864;
+$page-inset: 8%;
+$space-large: 22px;
+
+:root {
+  --rust: #ae4d21;
+  --line: #463a292a;
+}

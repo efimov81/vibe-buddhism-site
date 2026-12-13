@@ -1,0 +1,24 @@
+@use "tokens" as t;
+
+@mixin body-font {
+  font:
+    16px arial,
+    sans-serif;
+  line-height: 1.6;
+}
+
+@mixin paragraph {
+  font:
+    clamp(16px, 1.17vw, 22px) arial,
+    sans-serif;
+  line-height: 1.65;
+  color: #57554e;
+}
+
+@mixin card {
+  font-family: t.$serif;
+  font-weight: 400;
+  border-top: t.$divider;
+  padding: t.$space-large 0;
+  font-size: 25px;
+}

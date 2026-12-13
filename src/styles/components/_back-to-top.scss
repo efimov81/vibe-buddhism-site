@@ -1,0 +1,36 @@
+@use "../abstracts/tokens" as t;
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: t.$top-layer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: t.$divider;
+  border-radius: 50%;
+  background: t.$paper;
+  color: var(--rust);
+  font-size: 24px;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  background: var(--rust);
+  color: white;
+}
+
+@media (max-width: t.$mobile) {
+  .back-to-top {
+    right: 8px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+}

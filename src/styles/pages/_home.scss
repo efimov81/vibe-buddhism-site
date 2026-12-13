@@ -1,0 +1,271 @@
+@use "../abstracts/mixins";
+@use "../abstracts/tokens" as t;
+
+:where(.home) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding: 5vw 0 8vw t.$page-inset;
+    overflow: hidden;
+  }
+
+  .hero img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 67%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55%;
+    z-index: -1;
+    filter: saturate(0.77) brightness(1.055);
+    mask-image:
+      linear-gradient(to right, transparent, #000 37%),
+      linear-gradient(transparent, #000 6%, #000 85%, transparent);
+    mask-composite: intersect;
+  }
+
+  .hero h1 {
+    font-size: 7.45vw;
+    margin: 0;
+  }
+
+  .hero em {
+    color: var(--rust);
+    font-family: t.$serif;
+    display: block;
+    font-size: 2.39vw;
+    margin-top: 1vw;
+  }
+
+  .rule {
+    width: 63px;
+    height: 2px;
+    background: var(--rust);
+    margin: 2.2vw 0;
+  }
+
+  .copy {
+    width: 38vw;
+  }
+
+  .copy h3 {
+    max-width: 18em;
+  }
+
+  .copy p {
+    max-width: 28em;
+  }
+
+  li span {
+    @include mixins.paragraph;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 2.5vw;
+    margin-top: 2.7vw;
+    font-size: 15px;
+  }
+
+  #release {
+    border-bottom: t.$action-border;
+  }
+
+  section {
+    text-align: center;
+    padding: 7vw t.$page-inset;
+    border-top: t.$divider;
+    position: relative;
+  }
+
+  section:nth-child(even) {
+    background: #e8dfcd42;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 6vw;
+    text-align: left;
+    max-width: 1080px;
+    margin: auto;
+  }
+
+  .grid article,
+  li {
+    @include mixins.card;
+  }
+
+  .grid article {
+    color: var(--rust);
+  }
+
+  article h3 {
+    color: t.$ink;
+  }
+
+  ol {
+    margin: auto;
+    max-width: 990px;
+    text-align: left;
+    padding: 0;
+    counter-reset: item;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 10% 42% auto;
+    line-height: 1.2;
+  }
+
+  li::before {
+    counter-increment: item;
+    content: counter(item, decimal-leading-zero);
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  .bamboo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24%;
+    opacity: 0.48;
+    pointer-events: none;
+  }
+
+  blockquote {
+    font-family: t.$serif;
+    font-size: clamp(24px, 2.4vw, 40px);
+    max-width: 23em;
+    line-height: 1.4;
+    margin: 32px auto;
+    min-height: 4.3em;
+    display: grid;
+    place-items: center;
+  }
+
+  #wisdom button {
+    font-size: 28px;
+    padding: 8px 22px;
+  }
+
+  output {
+    vertical-align: 5px;
+    font:
+      14px georgia,
+      serif;
+  }
+
+  select {
+    display: block;
+    margin: 20px auto;
+    padding: 16px;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    width: min(100%, 440px);
+    border: 1px solid #a79881;
+  }
+
+  #founder p {
+    max-width: 640px;
+    margin: 20px auto;
+  }
+
+  #founder h3 {
+    margin-top: 42px;
+    color: var(--rust);
+  }
+
+  @media (max-width: t.$compact) {
+    .hero {
+      padding-left: 6%;
+    }
+
+    .copy {
+      width: 46vw;
+    }
+
+    .actions {
+      font-size: 14px;
+    }
+
+    .hero img {
+      width: 60%;
+      object-position: 60%;
+    }
+  }
+
+  @media (max-width: t.$mobile) {
+    .hero {
+      display: flex;
+      flex-direction: column-reverse;
+      padding: 32px 0 0;
+    }
+
+    .copy {
+      width: 88%;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 15.5vw;
+    }
+
+    .hero em {
+      font-size: 5.7vw;
+    }
+
+    .rule {
+      margin: t.$space-large 0;
+    }
+
+    .actions {
+      flex-wrap: wrap;
+      margin: 25px 0 0;
+      gap: 6vw;
+    }
+
+    .hero img {
+      position: static;
+      width: 100%;
+      height: auto;
+      mask-image: linear-gradient(transparent, #000 10%, #000 86%, transparent);
+      margin: 12px 0 0;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    section {
+      padding: 65px 6%;
+    }
+
+    h2 {
+      margin-bottom: 35px;
+    }
+
+    li {
+      grid-template-columns: 14% auto;
+      font-size: 22px;
+    }
+
+    li span {
+      grid-column: 2;
+      margin-top: 10px;
+    }
+
+    .bamboo {
+      opacity: 0.2;
+    }
+
+    blockquote {
+      min-height: 7em;
+    }
+  }
+}

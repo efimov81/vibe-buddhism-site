@@ -41,10 +41,11 @@ for (const width of [390, 1440])
       await expect(page.locator("#sound")).toHaveAttribute("aria-pressed", "true");
       await page.locator("#sound").click();
       await expect(page.locator("#sound")).toHaveAttribute("aria-pressed", "false");
-      if (width < 950) await page.locator("#menu").click();
-      await page.locator('nav a[href="#path"]').click();
+      await page.locator('.hero a[href="#truth"]').click();
+      await expect(page.locator("#truth")).toBeInViewport();
+      await page.goto(ui.root.slice(1) + "#path");
       await expect(page).toHaveURL(/#path$/);
-      await expect(page.locator("li")).toHaveCount(8);
+      await expect(page.locator("#path li")).toHaveCount(8);
       const quote = page.locator("#wisdom span:visible");
       const seen = [];
       for (let i = 1; i <= v.sayings.length; i++) {
@@ -72,6 +73,12 @@ for (const width of [390, 1440])
         await expect(page.locator("dialog p")).toHaveText(message);
         await page.click("dialog button");
       }
+      await page.locator("footer").scrollIntoViewIfNeeded();
+      const backToTop = page.locator(".back-to-top");
+      await expect(backToTop).toBeVisible();
+      await backToTop.click();
+      await expect(backToTop).toBeHidden();
+      await expect(page.locator("header")).toBeInViewport();
       await page.locator('footer a[hreflang="en"]').click();
       await expect(page).toHaveURL(baseURL ?? "");
       expect(errors).toEqual([]);

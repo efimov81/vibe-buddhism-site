@@ -16,6 +16,9 @@ npm run dev
 
 Сайт откроется по адресу http://localhost:8080/ с автоматическим обновлением.
 Главная на английском доступна по `/` и `/en/`, на русском по `/ru/`, на китайском по `/zh/`.
+Исходники стилей находятся в `src/styles/`. Изменения SCSS автоматически подхватывает Eleventy.
+См. [стандарт стилей](docs/standards/STYLES.md).
+
 Разделы доступны в шапке, переводы — в подвале. Логотип ведёт на главную текущего языка.
 
 ## Новый материал
@@ -48,8 +51,8 @@ npm test
 npm run preview
 ```
 
-`check` запускает строгую проверку TypeScript для браузера и Node.js, ESLint, Prettier в режиме проверки и валидацию контента.
-`build` пересоздаёт `_site/`, компилирует клиентский TypeScript и генерирует HTML, `verify` проверяет production HTML и XML.
+`check` запускает строгую проверку TypeScript для браузера и Node.js, ESLint, Stylelint, Prettier в режиме проверки и валидацию контента.
+`build` пересоздаёт `_site/`, компилирует клиентский TypeScript и SCSS и генерирует HTML, `verify` проверяет production HTML и XML.
 `npm test` использует собранный сайт и запускает preview на порту 8081.
 Для ручной проверки откройте http://localhost:8081/vibe-buddhism-site/.
 Dev-сборку можно проверить командой `node scripts/verify.ts` при работающем dev.

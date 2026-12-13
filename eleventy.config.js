@@ -16,6 +16,7 @@ export default function (config) {
   config.addWatchTarget("site.ts", { resetConfig: true });
   config.addWatchTarget("scripts/journey.ts", { resetConfig: true });
   config.addWatchTarget("client/");
+  config.addWatchTarget("src/styles/");
 
   config.on("eleventy.before", () =>
     execFileSync(

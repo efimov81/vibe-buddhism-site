@@ -96,7 +96,7 @@ test("CLI, draft exclusion, partial translations and technical Markdown in Chrom
       });
     });
     await page.goto(base + "en/articles/");
-    await page.click("article a");
+    await page.click('article a[href$="/articles/demo/"]');
     await page.waitForLoadState("load");
     assert.equal((await page.locator("header nav [aria-current]").innerText()).trim(), "Articles");
     assert.equal(await page.locator(".prose pre code").count(), 11);
@@ -123,6 +123,9 @@ test("CLI, draft exclusion, partial translations and technical Markdown in Chrom
           (pre) => pre.scrollWidth > pre.clientWidth && getComputedStyle(pre).overflowX === "auto",
         ),
     );
+    const listItem = page.locator(".prose ol ul li").first();
+    assert.equal(await listItem.evaluate((li) => getComputedStyle(li).display), "list-item");
+    assert.equal(await listItem.evaluate((li) => getComputedStyle(li, "::before").content), "none");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await page.click('footer a[hreflang="ru"]');
     await page.waitForURL(base + "ru/articles/primer/");

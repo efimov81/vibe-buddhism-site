@@ -1,0 +1,37 @@
+@use "../abstracts/tokens" as t;
+
+#consent {
+  position: fixed;
+  z-index: t.$consent-layer;
+  bottom: 16px;
+  right: 16px;
+  width: min(460px, calc(100% - 32px));
+  max-height: 80vh;
+  overflow: auto;
+  background: t.$paper;
+  border: t.$divider;
+  padding: 20px;
+  font-size: 14px;
+  box-shadow: 0 6px 30px #2928211c;
+}
+
+#consent a,
+#privacy {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#consent button {
+  color: var(--rust);
+  padding: 9px 16px;
+  border: 1px solid currentcolor;
+  margin-right: 8px;
+}
+
+#privacy {
+  margin-top: 14px;
+}
+
+#consent p:empty {
+  margin: 12px 0;
+}

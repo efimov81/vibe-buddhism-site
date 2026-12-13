@@ -1,0 +1,52 @@
+@use "../abstracts/mixins";
+@use "../abstracts/tokens" as t;
+
+footer {
+  text-align: center;
+  position: relative;
+  border-top: t.$divider;
+  font-size: 13px;
+  padding: 50px t.$page-inset;
+}
+
+footer h2 {
+  margin: 0 auto;
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+footer em {
+  display: block;
+  font-family: t.$serif;
+  margin: 0;
+  font-size: 18px;
+  color: inherit;
+}
+
+.scripture {
+  color: var(--rust);
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+footer .disclaimer {
+  max-width: 42em;
+  margin: 1.25em auto;
+  font: inherit;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2em;
+  justify-content: center;
+  margin: 1em auto;
+
+  @include mixins.body-font;
+}
+
+.links [aria-current] {
+  color: var(--rust);
+  text-decoration: underline;
+}

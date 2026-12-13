@@ -1,0 +1,112 @@
+@use "../abstracts/tokens" as t;
+
+.prose a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.32em;
+}
+
+.prose pre,
+.prose table {
+  display: block;
+  overflow: auto;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem;
+  border-bottom: t.$divider;
+}
+
+.prose li {
+  padding: 0.25rem;
+}
+
+.prose ol {
+  margin: auto;
+  padding-left: 2rem;
+}
+
+.prose em {
+  font:
+    italic 1em Georgia,
+    serif;
+}
+
+.prose {
+  text-align: left;
+  line-height: 1.75;
+  font-size: 18px;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 1.5em 0 0.6em;
+  line-height: 1.2;
+  max-width: none;
+}
+
+.prose h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+.prose p {
+  font-size: inherit;
+  color: inherit;
+}
+
+.prose blockquote {
+  justify-items: center;
+  font-family: t.$serif;
+  line-height: 1.4;
+  margin: 1.5em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--rust);
+  font-size: inherit;
+}
+
+.prose blockquote p {
+  font:
+    italic 1.15em/1.5 Georgia,
+    serif;
+}
+
+.prose table {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.prose th {
+  background: #e8dfcd80;
+}
+
+.prose img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose code {
+  font:
+    0.91em/1.6 ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.prose :not(pre) > code {
+  background: #eadcc88c;
+  color: t.$dark-rust;
+  padding: 0.12em 0.3em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  padding: 1.1rem;
+  background: #f2ecdf;
+  border-inline-start: 3px solid var(--rust);
+  white-space: pre;
+  tab-size: 2;
+  max-width: 100%;
+  font-size: 16px;
+}

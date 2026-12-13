@@ -8,7 +8,9 @@ Eleventy читает Markdown в src. Общие данные из _data и YAM
 Внешний шаблон base.njk задаёт HTML, SEO, JSON-LD и загрузку аналитики.
 Он подключает header.njk и footer.njk. Переключатель языков вынесен в links.njk.
 portfolio.njk отображает списки и материалы. vibe.njk сохраняет композицию главной, берёт вводный текст из Markdown, секции и интерактивные сообщения из vibe.json.
-CSS и иллюстрации копируются из src/assets. Компилятор TypeScript пишет модули в _site/assets.
+Иллюстрации копируются из src/assets. Шаблон src/style.11ty.js компилирует
+src/styles/main.scss через Dart Sass в один файл `_site/assets/style.css`.
+Eleventy отслеживает весь каталог src/styles. Компилятор TypeScript пишет модули в _site/assets.
 
 Каноническая английская главная — корень. Вторая страница /en/ создаётся через pagination
 из того же Markdown. Только первый маршрут попадает в коллекцию, sitemap и hreflang. Для x-default берётся английский перевод или первый

@@ -1,11 +1,17 @@
 const recordEvent = window.trackVibe ?? (() => {});
 const $ = (selector) => document.querySelector(selector);
-const sayings = document.querySelectorAll("#wisdom blockquote span");
+const sayings = Array.from(document.querySelectorAll("#wisdom blockquote span"));
+// Shuffle once so going back always retraces the same cycle.
+for (let i = sayings.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [sayings[i], sayings[j]] = [sayings[j], sayings[i]];
+}
+const position = (n) => String(n).padStart(2, "0");
 let index = 0;
 function showQuote(delta) {
   index = (index + delta + sayings.length) % sayings.length;
   sayings.forEach((item, i) => (item.hidden = i !== index));
-  $("output").textContent = "0" + (index + 1) + " / 08";
+  $("output").textContent = position(index + 1) + " / " + position(sayings.length);
 }
 showQuote(0);
 $("#prev").onclick = () => showQuote(-1);

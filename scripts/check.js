@@ -65,6 +65,12 @@ for (const lang of Object.keys(languages)) {
     assert.deepEqual(Object.keys(group[lang]).sort(), Object.keys(group.en).sort());
   }
   assert.equal(vibe[lang].steps.length, 8);
-  assert.equal(vibe[lang].sayings.length, 8);
+  const { sayings } = vibe[lang];
+  assert(sayings.length >= 28 && sayings.length === vibe.ru.sayings.length, lang);
+  assert(
+    sayings.every((quote) => typeof quote === "string" && quote.trim()),
+    lang,
+  );
+  assert.equal(new Set(sayings).size, sayings.length, lang);
 }
 console.log(ids.size, "unique localized pages and entries");

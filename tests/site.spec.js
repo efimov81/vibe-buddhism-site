@@ -33,10 +33,21 @@ for (const width of [390, 1440])
       await page.locator('nav a[href="#path"]').click();
       await expect(page).toHaveURL(/#path$/);
       await expect(page.locator("li")).toHaveCount(8);
+      const quote = page.locator("#wisdom span:visible");
+      const seen = [];
+      for (let i = 1; i <= v.sayings.length; i++) {
+        await expect(page.locator("#wisdom output")).toHaveText(
+          String(i).padStart(2, "0") + " / " + v.sayings.length,
+        );
+        seen.push(await quote.innerText());
+        await page.click("#next");
+      }
+      expect(new Set(seen)).toEqual(new Set(v.sayings));
+      await expect(quote).toHaveText(seen[0]);
       await page.click("#prev");
-      await expect(page.locator("#wisdom span:visible")).toHaveText(v.sayings[7]);
+      await expect(quote).toHaveText(seen.at(-1));
       await page.click("#next");
-      await expect(page.locator("#wisdom span:visible")).toHaveText(v.sayings[0]);
+      await expect(quote).toHaveText(seen[0]);
       for (const [id, issue] of Object.entries(v.issues)) {
         await page.selectOption("#issue", id);
         await expect(page.locator("#oracle blockquote")).toHaveText(issue.answer);
@@ -94,6 +105,8 @@ test("project remains usable when analytics is blocked", async ({ page }) => {
   await page.click("#release");
   await expect(page.locator("dialog p")).toHaveText(vibe.en.released);
   await page.click("dialog button");
+  const quote = page.locator("#wisdom span:visible");
+  const first = await quote.innerText();
   await page.click("#next");
-  await expect(page.locator("#wisdom span:visible")).toHaveText(vibe.en.sayings[1]);
+  await expect(quote).not.toHaveText(first);
 });

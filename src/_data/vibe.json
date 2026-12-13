@@ -127,7 +127,7 @@
     "wisdomLabel": "Zen Koans",
     "stagesLabel": "Stages of Awakening",
     "practiceLabel": "Daily Practice",
-    "initiative": "VIBE BUDDHISM — a spiritual initiative by ROGA & KOPYTA AI."
+    "scripture": "Open-source scripture."
   },
   "ru": {
     "truth": "Учение",
@@ -173,7 +173,7 @@
     "final": "Обрети свободу от необходимости понимать собственный код.",
     "finish": "Достичь просветления",
     "bugs": "Все ошибки временны. Технический долг вечен.",
-    "disclaimer": "Сайт является сатирическим художественным проектом, а не руководством по инженерной практике или религиозным учением.",
+    "disclaimer": "Сатирическое произведение. Не является руководством по разработке ПО или религиозным учением.",
     "back": "Вернуться",
     "sound": "Звук поющей чаши",
     "menu": "Меню",
@@ -257,7 +257,7 @@
     "wisdomLabel": "Zen Koans",
     "stagesLabel": "Stages of Awakening",
     "practiceLabel": "Daily Practice",
-    "initiative": "VIBE BUDDHISM — a spiritual initiative by ROGA & KOPYTA AI."
+    "scripture": "Священное писание с открытым исходным кодом"
   },
   "zh-CN": {
     "truth": "教义",
@@ -387,6 +387,6 @@
     "wisdomLabel": "禅宗公案",
     "stagesLabel": "修行境界",
     "practiceLabel": "日常修行",
-    "initiative": "VIBE BUDDHISM — 由 ROGA & KOPYTA AI 发起的心灵修行计划。"
+    "scripture": "开源圣典。"
   }
 }

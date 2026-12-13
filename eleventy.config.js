@@ -1,6 +1,23 @@
-import { base, production, absolute } from "./site.js";
-import { chapters, biography } from "./scripts/journey.js";
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { base, production, absolute } from "./site.ts";
+import { chapters, biography } from "./scripts/journey.ts";
 export default function (config) {
+  config.addPlugin(syntaxHighlight, { templateFormats: ["md"], preAttributes: { tabindex: 0 } });
+  config.amendLibrary("md", (md) => {
+    const normalize = md.normalizeLink.bind(md);
+    md.normalizeLink = (href) =>
+      normalize(/^\/(?!\/)/.test(href) ? base.pathname + href.slice(1) : href);
+  });
+  config.addWatchTarget("client/");
+  config.on("eleventy.before", () =>
+    execFileSync(
+      process.execPath,
+      [fileURLToPath(import.meta.resolve("typescript/bin/tsc")), "-p", "client"],
+      { stdio: "inherit" },
+    ),
+  );
   config.addFilter("chapters", chapters);
   config.addFilter("biography", biography);
   config.addPassthroughCopy("src/assets");
@@ -10,9 +27,7 @@ export default function (config) {
   });
   config.addFilter("absolute", absolute);
   config.addFilter("translations", (items, id) =>
-    items
-      .filter((i) => i.data.id === id && !i.data.alias)
-      .sort((a, b) => a.data.lang.localeCompare(b.data.lang)),
+    items.filter((i) => i.data.id === id).sort((a, b) => a.data.lang.localeCompare(b.data.lang)),
   );
   config.addFilter("listing", (items, kind, lang) =>
     items.filter((i) => i.data.kind === kind && i.data.lang === lang).reverse(),

@@ -4,28 +4,26 @@ layout: base.njk
 {% set ui = languages[lang] %}
 {% set isJourney = id == "path" or kind == "path" %}
 <main class="portfolio{% if isJourney %} journey{% endif %}">
-  <a class="brand" href="{{ ui.root | url }}">ROGA &amp; KOPYTA AI</a>
-{% include "links.njk" %}
   {% if isJourney %}
     {% include "journey.njk" %}
-    {% else %}
+  {% else %}
     <h1>{{ title | escape }}</h1>
     {% if kind %}
       <time datetime="{{ page.date.toISOString() }}">{{ page.date.toLocaleDateString(lang) }}</time>
       {% if kind == "projects" %}
         <p>{{ status | escape }} · {{ technologies | join(", ") | escape }}</p>
         {% if repository %}<a href="{{ repository | escape }}">{{ ui.repository }}</a>{% endif %}
-        {% if demo %}<a href="{{ demo | escape }}">{{ ui.demo }}</a>{% endif %}
+        {% if id == "vibe-buddhism" %}
+          <a class="cta" data-demo href="{{ ui.root | url }}">{{ ui.demo }} →</a>
+        {% elif demo %}<a href="{{ demo | escape }}">{{ ui.demo }}</a>{% endif %}
       {% else %}
         <p>{{ tags | join(", ") | escape }}</p>
       {% endif %}
       <img src="{{ image | url }}" alt="">
-      {{ content | safe }}
+      <div class="prose">{{ content | safe }}</div>
     {% else %}
       <p>{{ seoDescription }}</p>
-      {% set group = id %}
-      {% if id == "home" %}{% set group = "projects" %}{% endif %}
-      {% for item in collections.all | listing(group,lang) %}
+      {% for item in collections.all | listing(id,lang) %}
         <article>
           <a href="{{ item.url | url }}">
             <img src="{{ item.data.image | url }}" alt="">

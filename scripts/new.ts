@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { slugPattern } from "../site.js";
+import { slugPattern } from "../site.ts";
 import languages from "../src/_data/languages.json" with { type: "json" };
 const [kind, slug, ...extra] = process.argv.slice(2);
 if (

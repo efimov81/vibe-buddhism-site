@@ -51,7 +51,7 @@
       {{ facts(entry) }}
       <h1>{{ title | escape }}</h1>
       <img class="cover" src="{{ image | url }}" width="1200" height="800" alt="{{ alt | escape }}">
-      <div class="story">
+      <div class="story prose">
         <p class="lead">{{ summary | escape }}</p>
         {{ content | safe }}
         <dl>

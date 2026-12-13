@@ -1,3 +1,4 @@
+{% set v = vibe[lang] %}
 {% set ui = languages[lang] %}
 {% set versions = collections.all | translations(id) %}
 {% set canonical = canonicalPath | absolute %}
@@ -22,16 +23,21 @@
   <meta property="og:image" content="{{ (image or '/assets/zen.png') | absolute }}">
   <script type="application/ld+json">{{ {kind:kind, page:page, title:title, lang:lang, image:image, canonicalPath:canonicalPath, seoTitle:seoTitle, seoDescription:seoDescription} | schema | safe }}</script>
   <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
-  <script defer src="{{ '/assets/analytics.js' | url }}" data-origin="{{ analyticsOrigin }}"
+  {# Standard Google tag queue. analytics.ts initializes dataLayer only after consent. #}
+  <script>function gtag(){window.dataLayer.push(arguments)}</script>
+  <script type="module" src="{{ '/assets/analytics.js' | url }}" data-origin="{{ analyticsOrigin }}"
     {% if id == "path" %}data-path="overview"{% elif kind == "path" %}data-chapter="{{ id | escape }}"{% endif %}></script>
-  {% if id == "vibe-buddhism" %}<script defer src="{{ '/assets/main.js' | url }}"></script>{% endif %}
+  <script type="module" src="{{ '/assets/navigation.js' | url }}"></script>
+  {% if id == "home" %}<script type="module" src="{{ '/assets/main.js' | url }}"></script>{% endif %}
   {% if id == "path" or kind == "path" %}
     <link rel="stylesheet" href="{{ '/assets/journey.css' | url }}">
-    <script defer src="{{ '/assets/journey.js' | url }}"></script>
+    <script type="module" src="{{ '/assets/journey.js' | url }}"></script>
   {% endif %}
 </head>
 <body id="top">
+  {% include "header.njk" %}
   {{ content | safe }}
+  {% include "footer.njk" %}
   {% include "consent.njk" %}
 </body>
 </html>

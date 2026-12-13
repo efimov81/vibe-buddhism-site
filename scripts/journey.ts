@@ -1,10 +1,43 @@
-import { absolute } from "../site.js";
+import { absolute, type Language } from "../site.ts";
 import journey from "../src/_data/journey.json" with { type: "json" };
 import vibe from "../src/_data/vibe.json" with { type: "json" };
 import languages from "../src/_data/languages.json" with { type: "json" };
 
-function byline(d, ui) {
-  function format(value) {
+interface Period {
+  start: string | null;
+  end: string | null;
+  order: number;
+  current: boolean;
+  temporaryDates: boolean;
+}
+interface PageData {
+  id: string;
+  title: string;
+  lang: Language;
+  kind?: string;
+  draft?: boolean;
+}
+export interface Chapter extends PageData {
+  kind: "path";
+  timeline: Record<string, Period>;
+  company: string;
+  role: string;
+  summary: string;
+  epigraph: string;
+  focus: string[];
+  experience: string;
+  technologies: string[];
+  relatedArticles: string[];
+  relatedProjects: string[];
+  page: { rawInput: string };
+}
+interface Entry<T extends PageData = PageData> {
+  data: T;
+  url: string;
+}
+
+function byline(d: Chapter & Period, ui: (typeof journey)[Language]) {
+  function format(value: string | null) {
     if (!value) return "";
     if (String(value).length === 4) return String(value) + (d.lang === "zh-CN" ? "年" : "");
     return new Intl.DateTimeFormat(d.lang, {
@@ -20,12 +53,12 @@ function byline(d, ui) {
   return [period, d.company, d.role].filter(Boolean).join(" · ");
 }
 
-export function chapters(items, lang) {
+export function chapters(items: Entry[], lang: Language) {
   const local = items.filter((item) => item.data.lang === lang && !item.data.draft);
-  const related = (kind, ids) =>
+  const related = (kind: string, ids: string[]) =>
     local.filter((item) => item.data.kind === kind && ids.includes(item.data.id));
   return local
-    .filter((item) => item.data.kind === "path")
+    .filter((item): item is Entry<Chapter> => item.data.kind === "path")
     .map(({ data, url }) => ({ data: { ...data, ...data.timeline[data.id] }, url }))
     .sort((a, b) => a.data.order - b.data.order)
     .map(({ data: d, url }) => ({
@@ -40,7 +73,7 @@ export function chapters(items, lang) {
     }));
 }
 
-export function biography(entries, lang, full = false) {
+export function biography(entries: ReturnType<typeof chapters>, lang: Language, full = false) {
   const ui = journey[lang];
   const lines = [(full ? "# " : "") + vibe[lang].name];
   for (const d of entries) {

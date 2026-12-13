@@ -4,36 +4,35 @@ import { existsSync, globSync, readFileSync } from "node:fs";
 import matter from "gray-matter";
 import languages from "../src/_data/languages.json" with { type: "json" };
 import vibe from "../src/_data/vibe.json" with { type: "json" };
-import { slugPattern } from "../site.js";
+import { slugPattern, language, languageCodes } from "../site.ts";
 
-const orders = new Set(),
-  chapterGroups = new Map();
-const ids = new Set(),
-  paths = new Set(),
-  groups = new Map();
+const orders = new Set<string>(),
+  chapterGroups = new Map<string, string[]>();
+const ids = new Set<string>(),
+  paths = new Set<string>(),
+  groups = new Map<string, string | undefined>();
 for (const path of globSync("src/**/*.md")) {
   const { data: d, content } = matter(readFileSync(path, "utf8"));
-  const ui = languages[d.lang];
-  const check = (ok, key) => assert(ok, path + " — " + key);
-  const requireText = (key) => check(typeof d[key] === "string" && d[key].trim(), key);
+  const ui = languages[language(d.lang)];
+  const check = (ok: unknown, key: string) => assert(ok, path + " — " + key);
+  const requireText = (key: string) => check(typeof d[key] === "string" && d[key].trim(), key);
   for (const key of ["id", "layout", "lang"]) requireText(key);
   check(ui && path.startsWith("src" + ui.prefix), "lang");
   check(slugPattern.test(d.id), "id");
   check(existsSync("src/_includes/" + d.layout), "layout");
-  if (!d.alias) {
-    const key = d.lang + "/" + d.id;
-    check(!ids.has(key), "duplicate id");
-    ids.add(key);
-    check(!groups.has(d.id) || groups.get(d.id) === d.kind, "translation kind");
-    groups.set(d.id, d.kind);
-  }
+  check(!d.alias, "aliases must use pagination");
+  const key = d.lang + "/" + d.id;
+  check(!ids.has(key), "duplicate id");
+  ids.add(key);
+  check(!groups.has(d.id) || groups.get(d.id) === d.kind, "translation kind");
+  groups.set(d.id, d.kind);
   if (!d.draft) for (const key of ["title", "seoTitle", "seoDescription"]) requireText(key);
   if (!d.kind) {
     check(
-      (["home", "projects", "articles", "path"].includes(d.id) && path.endsWith("/index.md")) ||
-        (d.alias && path === "src/en/alias.md"),
+      ["home", "projects", "articles", "path"].includes(d.id) && path.endsWith("/index.md"),
       "page",
     );
+    if (d.lang === "en" && d.id === "home") assert.deepEqual(d.routes, [ui.root, ui.prefix]);
     continue;
   }
   check(
@@ -48,9 +47,9 @@ for (const path of globSync("src/**/*.md")) {
   check(typeof d.draft === "boolean", "draft");
   if (d.kind === "path") {
     check(Object.hasOwn(timeline, d.id), "timeline");
-    for (const key of Object.keys(timeline[d.id]))
+    for (const key of Object.keys(timeline[d.id as keyof typeof timeline]))
       check(!(key in d), "duplicate timeline field " + key);
-    Object.assign(d, timeline[d.id]);
+    Object.assign(d, timeline[d.id as keyof typeof timeline]);
     const orderKey = d.lang + "/" + d.order;
     check(Number.isInteger(d.order) && d.order > 0 && !orders.has(orderKey), "order");
     orders.add(orderKey);
@@ -87,7 +86,7 @@ for (const path of globSync("src/**/*.md")) {
   check(content.trim() && (d.kind === "path" || list.length), "body or list");
   if (d.kind === "projects") requireText("status");
 }
-for (const lang of Object.keys(languages)) {
+for (const lang of languageCodes) {
   for (const group of [
     languages,
     vibe,

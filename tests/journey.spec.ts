@@ -1,24 +1,29 @@
+import type { Chapter } from "../scripts/journey.ts";
 import timeline from "../src/_data/timeline.json" with { type: "json" };
 import { test, expect } from "@playwright/test";
 import { readFileSync, globSync } from "node:fs";
 import matter from "gray-matter";
-import { production } from "../site.js";
+import { production, languageCodes } from "../site.ts";
 import languages from "../src/_data/languages.json" with { type: "json" };
 import journey from "../src/_data/journey.json" with { type: "json" };
 import vibe from "../src/_data/vibe.json" with { type: "json" };
 
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
-for (const [lang, ui] of Object.entries(languages)) {
+for (const lang of languageCodes) {
+  const ui = languages[lang];
   const prefix = ui.prefix.slice(1);
   const chapters = globSync("src/" + prefix + "path/*.md")
     .map((file) => matter(readFileSync(file, "utf8")))
     .filter((m) => m.data.kind === "path")
-    .map(({ data, content }) => ({ data: { ...data, ...timeline[data.id] }, content }))
+    .map(({ data, content }) => ({
+      data: { ...(data as Chapter), ...timeline[data.id as keyof typeof timeline] },
+      content,
+    }))
     .sort((a, b) => a.data.order - b.data.order);
   const live = chapters.filter((m) => !m.data.draft);
   for (const width of [390, 1440]) {
     test(lang + " path " + width, async ({ page, baseURL }) => {
-      const errors = [];
+      const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("response", (r) => {
         if (r.status() >= 400) errors.push(r.url());
@@ -26,7 +31,7 @@ for (const [lang, ui] of Object.entries(languages)) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(prefix + "projects/vibe-buddhism/");
       if (width === 390) await page.click("#menu");
-      await page.getByRole("navigation").getByText(journey[lang].title).click();
+      await page.locator("#navigation").getByText(journey[lang].title).click();
       const overview = baseURL + prefix + "path/";
       await expect(page).toHaveURL(overview);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -67,14 +72,15 @@ for (const [lang, ui] of Object.entries(languages)) {
       await expect(page.locator('a[rel="next"]')).toHaveCount(0);
 
       await page.click('a[rel="prev"]');
-      await expect(page.locator("h1")).toHaveText(live.at(-2).data.title);
+      await expect(page.locator("h1")).toHaveText(live[live.length - 2].data.title);
       const translation = page.locator("a[hreflang]:not([aria-current])").first();
       const translatedURL = await translation.getAttribute("href");
+      if (!translatedURL) throw Error("Missing translation");
       await translation.click();
       await expect(page).toHaveURL(new URL(translatedURL, baseURL).href);
       await expect(page.locator("[data-chapter]")).toHaveAttribute(
         "data-chapter",
-        live.at(-2).data.id,
+        live[live.length - 2].data.id,
       );
       await page.click(".chapter-nav a:not([rel])");
       await expect(page.locator(".summit")).toBeVisible();
@@ -84,7 +90,10 @@ for (const [lang, ui] of Object.entries(languages)) {
 }
 test("consented path analytics excludes biography text", async ({ page, baseURL }) => {
   await page.route(production.href + "**", async (route) => {
-    const local = route.request().url().replace(production.href, baseURL);
+    const local = route
+      .request()
+      .url()
+      .replace(production.href, baseURL ?? "");
     await route.fulfill({ response: await page.request.get(local) });
   });
   await page.route("https://www.googletagmanager.com/**", (route) =>
@@ -99,7 +108,9 @@ test("consented path analytics excludes biography text", async ({ page, baseURL 
   await download;
   const events = () =>
     page.evaluate(() =>
-      window.dataLayer.filter((e) => e[0] === "event").map((e) => [e[1], Object.keys(e[2]).sort()]),
+      (window.dataLayer ?? [])
+        .filter((e) => e[0] === "event")
+        .map((e) => [e[1], Object.keys(e[2]).sort()]),
     );
   expect(await events()).toEqual(
     ["master_path_view", "master_path_copy", "master_biography_download"].map((name) => [

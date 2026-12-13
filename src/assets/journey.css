@@ -9,9 +9,6 @@
 .journey img {
   height: auto;
 }
-.journey .links + .links {
-  font-size: 14px;
-}
 .summit,
 .journey article {
   display: grid;
@@ -112,35 +109,6 @@
   font-size: 18px;
   line-height: 1.8;
 }
-.story pre,
-.story table {
-  display: block;
-  overflow: auto;
-}
-.story th,
-.story td {
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--line);
-}
-.story li {
-  display: list-item;
-  padding: 0.25rem;
-  font: inherit;
-  border: none;
-}
-.story li:before {
-  content: none;
-}
-.story ol {
-  padding-left: 2rem;
-}
-.story em {
-  display: inline;
-  font:
-    italic 1em Georgia,
-    serif;
-  color: inherit;
-}
 .journey .chapter-nav {
   border-top: 1px solid var(--line);
   padding-top: 2em;
@@ -155,9 +123,6 @@
   }
   .journey article:nth-of-type(even) img {
     order: 0;
-  }
-  .journey .links {
-    gap: 0.5em 1em;
   }
   .summit h1 {
     font-size: clamp(40px, 11vw, 62px);

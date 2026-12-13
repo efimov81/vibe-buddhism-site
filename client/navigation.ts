@@ -1,0 +1,25 @@
+import { element } from "./dom.js";
+const button = element("#menu");
+const menu = element("#navigation");
+element("header").classList.add("interactive");
+function toggleMenu(open: boolean) {
+  menu.classList.toggle("open", open);
+  button.setAttribute("aria-expanded", String(open));
+  button.textContent = open ? "×" : "☰";
+}
+button.onclick = () => toggleMenu(!menu.classList.contains("open"));
+menu.onclick = () => toggleMenu(false);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("open")) {
+    toggleMenu(false);
+    button.focus();
+  }
+});
+
+const legacy = document.querySelector<HTMLAnchorElement>("[data-demo]");
+if (
+  legacy &&
+  ["#truth", "#path", "#wisdom", "#oracle", "#founder", "#top"].includes(location.hash)
+) {
+  location.replace(legacy.href + location.hash);
+}

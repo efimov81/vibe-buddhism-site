@@ -1,8 +1,11 @@
 ---
-layout: portfolio.njk
+layout: vibe.njk
 id: home
 lang: ru
-title: Главная
-seoTitle: Главная — ROGA & KOPYTA AI
-seoDescription: Программные проекты, эксперименты и статьи об инженерии ИИ.
+title: Vibe Buddhism
+image: /assets/zen.png
+seoTitle: Vibe Buddhism — Искусство отпускать код
+seoDescription: Интерактивная сатира о вайбкодинге, привязанности к исходному коду и пути к зелёным тестам.
 ---
+
+Истинное программное обеспечение возникает тогда, когда разработчик перестаёт сопротивляться результатам генерации.

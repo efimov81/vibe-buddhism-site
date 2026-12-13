@@ -1,9 +1,16 @@
 ---
-layout: portfolio.njk
+layout: vibe.njk
 id: home
 lang: en
-title: Home
-seoTitle: Home — ROGA & KOPYTA AI
-seoDescription: Software projects, experiments and writing on AI engineering.
-permalink: /
+title: Vibe Buddhism
+image: /assets/zen.png
+seoTitle: Vibe Buddhism — The Art of Letting Code Go
+seoDescription: An interactive satire on AI-assisted coding, attachment to source code and the path to green tests.
+pagination:
+  data: routes
+  size: 1
+  alias: route
+routes: ["/", "/en/"]
 ---
+
+True software arises when the developer stops resisting what the model generates.

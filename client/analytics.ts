@@ -1,14 +1,15 @@
+import { element } from "./dom.js";
 // Set only the public GA4 web stream ID. Empty means no collection or prompt.
-window.trackVibe = (() => {
+function analytics(): NonNullable<Window["trackVibe"]> {
+  const { origin, path, chapter } = element("script[data-origin]").dataset;
   const id = "G-HTQXK3ST72";
   const noop = () => {};
-  if (location.origin !== document.currentScript.dataset.origin || !/^G-[A-Z0-9]+$/.test(id))
-    return noop;
-  const { path, chapter } = document.currentScript.dataset;
+  if (location.origin !== origin || !/^G-[A-Z0-9]+$/.test(id)) return noop;
+
   const key = "vibe.analytics.v1";
-  const prefs = document.querySelector("#privacy");
-  const panel = document.querySelector("#consent");
-  const status = panel.querySelector("p");
+  const prefs = element("#privacy");
+  const panel = element("#consent");
+  const status = element("#consent p");
   const landing = new URL(location.href);
   const debug = landing.searchParams.get("ga_debug") === "1";
   const page = new URL(landing.pathname, landing.origin);
@@ -19,9 +20,10 @@ window.trackVibe = (() => {
     /* Direct navigation. */
   }
   let enabled = false;
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
+  const gtag = window.gtag;
+  const track: NonNullable<Window["trackVibe"]> = (...[name, params]) => {
+    if (enabled) gtag("event", name, { ...params, send_to: id });
+  };
   function start() {
     if (enabled) return;
     enabled = true;
@@ -42,20 +44,20 @@ window.trackVibe = (() => {
       allow_ad_personalization_signals: false,
       ...(debug ? { debug_mode: true } : {}),
     });
-    if (path) gtag("event", "master_path_view", { send_to: id });
-    if (chapter) gtag("event", "master_chapter_open", { chapter_id: chapter, send_to: id });
+    if (path) track("master_path_view");
+    if (chapter) track("master_chapter_open", { chapter_id: chapter });
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
     script.onerror = () => {
       enabled = false;
-      status.textContent = panel.dataset.error;
+      status.textContent = panel.dataset.error ?? "";
     };
     document.head.append(script);
   }
-  function choose(allow) {
+  function choose(allow: boolean) {
     panel.hidden = true;
-    window["ga-disable-" + id] = !allow;
+    window[`ga-disable-${id}`] = !allow;
     try {
       localStorage.setItem(key, JSON.stringify({ allow, expires: Date.now() + 15552000000 }));
     } catch {
@@ -65,7 +67,7 @@ window.trackVibe = (() => {
       start();
       return;
     }
-    window["ga-disable-" + id] = true;
+    window[`ga-disable-${id}`] = true;
     for (const name of ["_ga", "_ga_" + id.slice(2)]) {
       for (const domain of ["", "; Domain=" + location.hostname])
         document.cookie = name + "=; Max-Age=0; Path=/" + domain;
@@ -77,22 +79,29 @@ window.trackVibe = (() => {
   }
   prefs.hidden = false;
   prefs.onclick = () => {
-    status.textContent = enabled ? panel.dataset.enabled : panel.dataset.disabled;
+    status.textContent = (enabled ? panel.dataset.enabled : panel.dataset.disabled) ?? "";
     panel.hidden = false;
-    panel.querySelector("button").focus();
+    element("#allow").focus();
   };
-  document.querySelector("#allow").onclick = () => choose(true);
-  document.querySelector("#deny").onclick = () => choose(false);
-  let saved;
+  element("#allow").onclick = () => choose(true);
+  element("#deny").onclick = () => choose(false);
+  let saved: unknown;
   try {
-    saved = JSON.parse(localStorage.getItem(key));
+    saved = JSON.parse(localStorage.getItem(key) ?? "null");
   } catch {
     /* Ask again. */
   }
-  if (saved?.expires > Date.now() && typeof saved.allow === "boolean") {
+  if (
+    saved &&
+    typeof saved === "object" &&
+    "expires" in saved &&
+    typeof saved.expires === "number" &&
+    saved.expires > Date.now() &&
+    "allow" in saved &&
+    typeof saved.allow === "boolean"
+  ) {
     if (saved.allow) start();
   } else panel.hidden = false;
-  return (name, params = {}) => {
-    if (enabled) gtag("event", name, { ...params, send_to: id });
-  };
-})();
+  return track;
+}
+window.trackVibe = analytics();

@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
 import languages from "../src/_data/languages.json" with { type: "json" };
 import vibe from "../src/_data/vibe.json" with { type: "json" };
-import { production } from "../site.js";
+import { production, languageCodes } from "../site.ts";
 for (const width of [390, 1440])
-  for (const [lang, ui] of Object.entries(languages)) {
+  for (const lang of languageCodes) {
+    const ui = languages[lang];
     test(lang + " " + width, async ({ page, baseURL }) => {
-      const errors = [];
+      const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       page.on("response", (response) => {
         if (response.status() >= 400) errors.push(response.url());
@@ -18,10 +19,21 @@ for (const width of [390, 1440])
       await page.goto("./");
       await page.locator('a[hreflang="' + lang + '"]').click();
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator(".hero")).toBeVisible();
+      const openMenu = async () => {
+        if (width < 1101) await page.click("#menu");
+      };
+      await openMenu();
       await page.getByText(ui.articles, { exact: true }).first().click();
       await expect(page).toHaveURL(baseURL + ui.prefix.slice(1) + "articles/");
+      await expect(page.locator("header nav [aria-current]")).toHaveText(ui.articles);
+      await openMenu();
       await page.getByText(ui.projects, { exact: true }).first().click();
       await page.locator('article a[href$="/vibe-buddhism/"]').click();
+      await expect(page.locator("header nav [aria-current]")).toHaveText(ui.projects);
+      await expect(page.locator(".prose h2")).toHaveCount(3);
+      await expect(page.locator(".hero")).toHaveCount(0);
+      await page.click("[data-demo]");
       const v = vibe[lang];
       await expect(page.locator(".hero img")).toHaveJSProperty("complete", true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -45,7 +57,7 @@ for (const width of [390, 1440])
       expect(new Set(seen)).toEqual(new Set(v.sayings));
       await expect(quote).toHaveText(seen[0]);
       await page.click("#prev");
-      await expect(quote).toHaveText(seen.at(-1));
+      await expect(quote).toHaveText(seen[seen.length - 1]);
       await page.click("#next");
       await expect(quote).toHaveText(seen[0]);
       for (const [id, issue] of Object.entries(v.issues)) {
@@ -61,21 +73,24 @@ for (const width of [390, 1440])
         await page.click("dialog button");
       }
       await page.locator('footer a[hreflang="en"]').click();
-      await expect(page).toHaveURL(baseURL + "en/projects/vibe-buddhism/");
+      await expect(page).toHaveURL(baseURL ?? "");
       expect(errors).toEqual([]);
     });
   }
 test("consent and event delivery with intercepted GA", async ({ page, baseURL }) => {
   let loads = 0;
   await page.route(production.href + "**", async (route) => {
-    const local = route.request().url().replace(production.href, baseURL);
+    const local = route
+      .request()
+      .url()
+      .replace(production.href, baseURL ?? "");
     await route.fulfill({ response: await page.request.get(local) });
   });
   await page.route("https://www.googletagmanager.com/**", (route) => {
     loads++;
     return route.fulfill({ body: "", contentType: "application/javascript" });
   });
-  await page.goto(production.href + "ru/projects/vibe-buddhism/?utm_source=private");
+  await page.goto(production.href + "ru/?utm_source=private");
   await page.click("#deny");
   expect(loads).toBe(0);
   await page.click("#privacy");
@@ -84,15 +99,17 @@ test("consent and event delivery with intercepted GA", async ({ page, baseURL })
   await page.click("#allow");
   await page.click("#next");
   await expect.poll(() => loads).toBe(1);
-  const events = await page.evaluate(() => window.dataLayer.map((item) => Array.from(item)));
+  const events = await page.evaluate(() =>
+    (window.dataLayer ?? []).map((item) => Array.from(item)),
+  );
   expect(events.filter((e) => e[0] === "config")).toHaveLength(1);
   expect(JSON.stringify(events)).not.toContain("private");
-  expect(events.at(-1)[1]).toBe("wisdom_next");
+  expect(events.at(-1)?.[1]).toBe("wisdom_next");
 });
 test.describe("Static HTML", () => {
   test.use({ javaScriptEnabled: false });
   test("content and translations work without scripts", async ({ page }) => {
-    await page.goto("ru/projects/vibe-buddhism/");
+    await page.goto("ru/");
     await expect(page.locator("li")).toHaveCount(8);
     await expect(page.locator("#wisdom span").first()).toHaveText(vibe.ru.sayings[0]);
     await page.locator('a[hreflang="zh-CN"]').click();
@@ -101,7 +118,7 @@ test.describe("Static HTML", () => {
 });
 test("project remains usable when analytics is blocked", async ({ page }) => {
   await page.route("**/assets/analytics.js", (route) => route.abort());
-  await page.goto("en/projects/vibe-buddhism/");
+  await page.goto("en/");
   await page.click("#release");
   await expect(page.locator("dialog p")).toHaveText(vibe.en.released);
   await page.click("dialog button");
@@ -109,4 +126,10 @@ test("project remains usable when analytics is blocked", async ({ page }) => {
   const first = await quote.innerText();
   await page.click("#next");
   await expect(quote).not.toHaveText(first);
+});
+
+test("legacy project anchors reach the localized teaching", async ({ page, baseURL }) => {
+  await page.goto("ru/projects/vibe-buddhism/#oracle");
+  await expect(page).toHaveURL(baseURL + "ru/#oracle");
+  await expect(page.locator("#issue")).toBeVisible();
 });

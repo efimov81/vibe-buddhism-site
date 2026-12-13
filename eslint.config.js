@@ -1,8 +1,10 @@
 import js from "@eslint/js";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 export default [
   { ignores: ["_site/**", "test-results/**", "playwright-report/**"] },
   js.configs.recommended,
+  ...tseslint.configs.recommended,
   { languageOptions: { globals: globals.node } },
-  { files: ["src/assets/*.js", "tests/*.spec.js"], languageOptions: { globals: globals.browser } },
+  { files: ["client/*.ts", "tests/*.spec.ts"], languageOptions: { globals: globals.browser } },
 ];

@@ -10,7 +10,7 @@ company: ""
 role: ""
 technologies: ["SMS"]
 focus: ["SMS"]
-experience: ""
+experience: "Learned to account for the unreliability of external systems when designing software."
 image: "/assets/journey/messages.png"
 alt: "A trail climbs through mountain mist to the summit"
 epigraph: "The sea cares little for the architecture of your ship."

@@ -10,10 +10,10 @@ company: ""
 role: ""
 technologies: []
 focus: ["Проектирование баз данных", "Архитектура"]
-experience: ""
+experience: "Научился самостоятельно проектировать базы данных и архитектуру приложений."
 image: "/assets/journey/independence.png"
 alt: "Тропа поднимается к вершине сквозь горную дымку"
-epigraph: ""
+epigraph: "Прежде чем строить мост, научись понимать оба берега."
 relatedProjects: []
 relatedArticles: []
 seoTitle: "Путь самостоятельности — Путь мастера"

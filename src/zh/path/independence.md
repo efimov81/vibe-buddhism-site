@@ -10,10 +10,10 @@ company: ""
 role: ""
 technologies: []
 focus: ["数据库设计", "架构"]
-experience: ""
+experience: "学会独立设计数据库和应用程序架构。"
 image: "/assets/journey/independence.png"
 alt: "山径穿过薄雾，通往峰顶"
-epigraph: ""
+epigraph: "建桥之前，先学会理解两岸。"
 relatedProjects: []
 relatedArticles: []
 seoTitle: "独行之路 — 修行之路"

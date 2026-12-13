@@ -10,10 +10,10 @@ company: ""
 role: ""
 technologies: []
 focus: ["Database design", "Architecture"]
-experience: ""
+experience: "Learned to independently design databases and application architectures."
 image: "/assets/journey/independence.png"
 alt: "A trail climbs through mountain mist to the summit"
-epigraph: ""
+epigraph: "Before building a bridge, learn to understand both shores."
 relatedProjects: []
 relatedArticles: []
 seoTitle: "The Path to Independence — The Master's Path"

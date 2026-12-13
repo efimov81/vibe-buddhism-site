@@ -10,7 +10,7 @@ company: ""
 role: ""
 technologies: ["SMS"]
 focus: ["短信"]
-experience: ""
+experience: "学会在软件设计中考虑外部系统的不可靠性。"
 image: "/assets/journey/messages.png"
 alt: "山径穿过薄雾，通往峰顶"
 epigraph: "大海并不在意你的船是如何设计的。"

@@ -16,11 +16,7 @@
     >Vibe Buddhism</a
   >
   <nav id="navigation" aria-label="{{ v.menu | escape }}">
-    {% if id == "home" %}
-    <a href="#truth"> {{ v.truth }} </a><a href="#path"> {{ v.path }} </a
-    ><a href="#wisdom"> {{ v.wisdom }} </a><a href="#oracle"> {{ v.oracle }} </a
-    ><a href="#founder"> {{ v.founder }} </a>
-    {% endif %}
+    
     {% for section in ["projects", "articles", "path"] %}
       <a href="{{ (ui.prefix + section + '/') | url }}"
         {% if section == (kind or id) %}aria-current="{% if kind %}location{% else %}page{% endif %}"{% endif %}>

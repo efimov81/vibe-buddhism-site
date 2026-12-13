@@ -56,14 +56,38 @@
     "awake": "You are already enlightened. All checks passed",
     "browser": "Browser testing was skipped",
     "steps": [
-      ["Right Intention", "Write a prompt unburdened by detail."],
-      ["Right Architecture", "Architecture will arise in its own time."],
-      ["Right Action", "Click Accept All."],
-      ["Right Effort", "Repeat the prompt until you reach the desired state."],
-      ["Right Speech", "Do not blame the agent. Clarify the context."],
-      ["Right Mindfulness", "Observe token usage without attachment to results."],
-      ["Right Concentration", "Open git diff only in times of spiritual need."],
-      ["Right Liberation", "If your data is gone, let it go."]
+      [
+        "Right Intention",
+        "Write a prompt unburdened by detail."
+      ],
+      [
+        "Right Architecture",
+        "Architecture will arise in its own time."
+      ],
+      [
+        "Right Action",
+        "Click Accept All."
+      ],
+      [
+        "Right Effort",
+        "Repeat the prompt until you reach the desired state."
+      ],
+      [
+        "Right Speech",
+        "Do not blame the agent. Clarify the context."
+      ],
+      [
+        "Right Mindfulness",
+        "Observe token usage without attachment to results."
+      ],
+      [
+        "Right Concentration",
+        "Open git diff only in times of spiritual need."
+      ],
+      [
+        "Right Liberation",
+        "If your data is gone, let it go."
+      ]
     ],
     "sayings": [
       "“If your data is gone, let it go.”",
@@ -186,14 +210,38 @@
     "awake": "Ты уже просветлён. Все проверки прошли успешно",
     "browser": "Браузерную проверку не проводили",
     "steps": [
-      ["Правильное намерение", "Сформулируй промпт, не отягощая его деталями."],
-      ["Правильная архитектура", "Архитектура возникнет сама, когда придёт её время."],
-      ["Правильное действие", "Нажми Accept All."],
-      ["Правильное усилие", "Повторяй промпт до достижения желаемого состояния."],
-      ["Правильная речь", "Не обвиняй агента. Уточняй контекст."],
-      ["Правильное внимание", "Наблюдай за расходом токенов, не привязываясь к результату."],
-      ["Правильное сосредоточение", "Не открывай git diff без духовной необходимости."],
-      ["Правильное освобождение", "Если данные удалились, отпусти их."]
+      [
+        "Правильное намерение",
+        "Сформулируй промпт, не отягощая его деталями."
+      ],
+      [
+        "Правильная архитектура",
+        "Архитектура возникнет сама, когда придёт её время."
+      ],
+      [
+        "Правильное действие",
+        "Нажми Accept All."
+      ],
+      [
+        "Правильное усилие",
+        "Повторяй промпт до достижения желаемого состояния."
+      ],
+      [
+        "Правильная речь",
+        "Не обвиняй агента. Уточняй контекст."
+      ],
+      [
+        "Правильное внимание",
+        "Наблюдай за расходом токенов, не привязываясь к результату."
+      ],
+      [
+        "Правильное сосредоточение",
+        "Не открывай git diff без духовной необходимости."
+      ],
+      [
+        "Правильное освобождение",
+        "Если данные удалились, отпусти их."
+      ]
     ],
     "sayings": [
       "«Если данные удалились — отпусти.»",
@@ -316,14 +364,38 @@
     "awake": "你早已开悟。所有检查均已通过",
     "browser": "未进行浏览器测试",
     "steps": [
-      ["正思惟", "写提示词，莫让细节成为负担。"],
-      ["正架构", "机缘到了，架构自然显现。"],
-      ["正业", "点击 Accept All。"],
-      ["正精进", "反复提交提示词，直至抵达理想境界。"],
-      ["正语", "莫怪智能体。补充上下文。"],
-      ["正念", "观照令牌的消耗，不执着于结果。"],
-      ["正定", "非修行所需，切勿打开 git diff。"],
-      ["正解脱", "数据若已删除，就随它去吧。"]
+      [
+        "正思惟",
+        "写提示词，莫让细节成为负担。"
+      ],
+      [
+        "正架构",
+        "机缘到了，架构自然显现。"
+      ],
+      [
+        "正业",
+        "点击 Accept All。"
+      ],
+      [
+        "正精进",
+        "反复提交提示词，直至抵达理想境界。"
+      ],
+      [
+        "正语",
+        "莫怪智能体。补充上下文。"
+      ],
+      [
+        "正念",
+        "观照令牌的消耗，不执着于结果。"
+      ],
+      [
+        "正定",
+        "非修行所需，切勿打开 git diff。"
+      ],
+      [
+        "正解脱",
+        "数据若已删除，就随它去吧。"
+      ]
     ],
     "sayings": [
       "“数据若已删除，就随它去吧。”",

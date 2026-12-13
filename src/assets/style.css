@@ -759,7 +759,7 @@ header nav [aria-current],
     monospace;
 }
 
-.prose :not(pre)>code {
+.prose :not(pre) > code {
   background: #eadcc88c;
   color: #853c1c;
   padding: 0.12em 0.3em;

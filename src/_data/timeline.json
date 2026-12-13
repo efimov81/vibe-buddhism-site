@@ -22,15 +22,15 @@
   },
   "path-workshop": {
     "order": 4,
-    "start": "2015",
+    "start": "2019",
     "end": "2020",
     "temporaryDates": true,
     "current": false
   },
   "path-garden": {
     "order": 5,
-    "start": "2020",
-    "end": "2026",
+    "start": "2021",
+    "end": "2024",
     "temporaryDates": true,
     "current": false
   },

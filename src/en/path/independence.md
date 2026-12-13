@@ -1,0 +1,24 @@
+---
+layout: "portfolio.njk"
+kind: "path"
+id: "path-independence"
+lang: "en"
+slug: "independence"
+title: "The Path to Independence"
+summary: "Independent application development."
+company: ""
+role: ""
+technologies: []
+focus: ["Database design", "Architecture"]
+experience: ""
+image: "/assets/ascent.svg"
+alt: "A trail climbs through mountain mist to the summit"
+epigraph: ""
+relatedProjects: []
+relatedArticles: []
+seoTitle: "The Path to Independence — The Master's Path"
+seoDescription: "Independent application development."
+draft: true
+---
+
+Confirm dates, projects, stack and a design decision.

@@ -1,3 +1,4 @@
+import timeline from "../src/_data/timeline.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import matter from "gray-matter";
@@ -5,6 +6,8 @@ import languages from "../src/_data/languages.json" with { type: "json" };
 import vibe from "../src/_data/vibe.json" with { type: "json" };
 import { slugPattern } from "../site.js";
 
+const orders = new Set(),
+  chapterGroups = new Map();
 const ids = new Set(),
   paths = new Set(),
   groups = new Map();
@@ -27,14 +30,15 @@ for (const path of globSync("src/**/*.md")) {
   if (!d.draft) for (const key of ["title", "seoTitle", "seoDescription"]) requireText(key);
   if (!d.kind) {
     check(
-      (["home", "projects", "articles"].includes(d.id) && path.endsWith("/index.md")) ||
+      (["home", "projects", "articles", "path"].includes(d.id) && path.endsWith("/index.md")) ||
         (d.alias && path === "src/en/alias.md"),
       "page",
     );
     continue;
   }
   check(
-    ["projects", "articles"].includes(d.kind) && path.startsWith("src" + ui.prefix + d.kind + "/"),
+    ["projects", "articles", "path"].includes(d.kind) &&
+      path.startsWith("src" + ui.prefix + d.kind + "/"),
     "kind",
   );
   check(typeof d.slug === "string" && slugPattern.test(d.slug) && d.slug !== "index", "slug");
@@ -42,8 +46,35 @@ for (const path of globSync("src/**/*.md")) {
   check(!paths.has(url) && !d.permalink && !d.alias, "url");
   paths.add(url);
   check(typeof d.draft === "boolean", "draft");
-  check(d.date instanceof Date && Number.isFinite(+d.date), "date");
-  const list = d.kind === "projects" ? d.technologies : d.tags;
+  if (d.kind === "path") {
+    check(Object.hasOwn(timeline, d.id), "timeline");
+    for (const key of Object.keys(timeline[d.id]))
+      check(!(key in d), "duplicate timeline field " + key);
+    Object.assign(d, timeline[d.id]);
+    const orderKey = d.lang + "/" + d.order;
+    check(Number.isInteger(d.order) && d.order > 0 && !orders.has(orderKey), "order");
+    orders.add(orderKey);
+    for (const field of ["focus", "relatedProjects", "relatedArticles"]) {
+      check(
+        Array.isArray(d[field]) && d[field].every((x) => typeof x === "string" && x.trim()),
+        field,
+      );
+    }
+    for (const date of [d.start, d.end]) {
+      if (date != null) check(/^\d{4}(-((0[1-9])|(1[0-2])))?$/.test(date), "period");
+    }
+    check(typeof d.current === "boolean" && !(d.current && d.end), "current");
+    check(typeof d.temporaryDates === "boolean", "temporaryDates");
+    check(!d.start || !d.end || String(d.start) <= String(d.end), "start/end");
+    const facts = [d.image];
+    if (chapterGroups.has(d.id)) assert.deepEqual(facts, chapterGroups.get(d.id), path);
+    chapterGroups.set(d.id, facts);
+    if (!d.draft) {
+      for (const field of ["alt", "experience", "epigraph"]) requireText(field);
+      check(d.focus.length, "focus");
+    }
+  } else check(d.date instanceof Date && Number.isFinite(+d.date), "date");
+  const list = d.kind === "articles" ? d.tags : d.technologies;
   check(
     Array.isArray(list) && list.every((value) => typeof value === "string" && value.trim()),
     "tags/technologies",
@@ -53,7 +84,7 @@ for (const path of globSync("src/**/*.md")) {
   if (d.draft) continue;
   for (const key of ["summary", "image"]) requireText(key);
   check(d.image.startsWith("/assets/") && existsSync("src" + d.image), "image");
-  check(content.trim() && list.length, "body or list");
+  check(content.trim() && (d.kind === "path" || list.length), "body or list");
   if (d.kind === "projects") requireText("status");
 }
 for (const lang of Object.keys(languages)) {

@@ -1,5 +1,8 @@
 import { base, production, absolute } from "./site.js";
+import { chapters, biography } from "./scripts/journey.js";
 export default function (config) {
+  config.addFilter("chapters", chapters);
+  config.addFilter("biography", biography);
   config.addPassthroughCopy("src/assets");
   config.addGlobalData("analyticsOrigin", production.origin);
   config.addPreprocessor("drafts", "md", (data) => {

@@ -503,3 +503,11 @@ dialog.release h3 {
 html[lang="zh-CN"] body {
   font-family: Arial, "PingFang SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif;
 }
+@media (min-width: 951px) and (max-width: 1180px) {
+  header nav {
+    gap: 1.4vw;
+  }
+  header {
+    width: 94%;
+  }
+}

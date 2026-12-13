@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#4f5c55" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#ede7d7" stop-opacity="0"/>
+    </linearGradient>
+    <path id="ridge" d="M0 520 132 368 167 380 280 230 304 245 340 193 448 316 535 276 576 318 712 89 740 136 752 129 896 395 982 314 1200 512V780H0Z"/>
+  </defs>
+  <circle cx="880" cy="142" r="67" fill="#b14e28" opacity=".8"/>
+  <g fill="url(#mist)">
+    <use href="#ridge" transform="translate(-74 -34)" opacity=".34"/>
+    <use href="#ridge"/>
+    <use href="#ridge" transform="translate(1210 220) scale(-1 .86)" opacity=".7"/>
+    <use href="#ridge" transform="translate(180 350) scale(1 .8)"/>
+  </g>
+  <path d="M650 776Q275 680 610 600T690 455Q595 445 712 373Q614 443 695 447Q940 525 621 616T725 780" fill="#faf5eb"/>
+</svg>

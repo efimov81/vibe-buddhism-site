@@ -61,3 +61,9 @@ GitHub собирает и тестирует сайт, затем публик�
 Для смены адреса измените `site.js`. ChatGPT Sites не синхронизируется.
 
 См. [архитектуру](docs/architecture/ARCHITECTURE.md) и [отчёт T001](docs/tasks/reports/T001-report.md).
+
+## Путь мастера
+
+Раздел доступен по `/ru/path/`, `/en/path/` и `/zh/path/`. Для замены временных
+периодов достаточно изменить [timeline.json](src/_data/timeline.json).
+[Редактирование глав и экспорт](docs/standards/CONTENT_STANDARDS.md#путь-мастера).

@@ -1,0 +1,44 @@
+{
+  "path-novice": {
+    "order": 1,
+    "start": "2006",
+    "end": "2009",
+    "temporaryDates": true,
+    "current": false
+  },
+  "path-independence": {
+    "order": 2,
+    "start": "2009",
+    "end": "2012",
+    "temporaryDates": true,
+    "current": false
+  },
+  "path-messages": {
+    "order": 3,
+    "start": "2012",
+    "end": "2015",
+    "temporaryDates": true,
+    "current": false
+  },
+  "path-workshop": {
+    "order": 4,
+    "start": "2015",
+    "end": "2020",
+    "temporaryDates": true,
+    "current": false
+  },
+  "path-garden": {
+    "order": 5,
+    "start": "2020",
+    "end": "2026",
+    "temporaryDates": true,
+    "current": false
+  },
+  "path-artificial-mind": {
+    "order": 6,
+    "start": "2026",
+    "end": null,
+    "temporaryDates": true,
+    "current": true
+  }
+}

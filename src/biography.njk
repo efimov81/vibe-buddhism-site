@@ -1,0 +1,9 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: locale
+permalink: "{{ languages[locale].prefix }}path/biography.md"
+eleventyExcludeFromCollections: true
+---
+{{ collections.all | chapters(locale) | biography(locale, true) | safe }}

@@ -22,8 +22,13 @@
   <meta property="og:image" content="{{ (image or '/assets/zen.png') | absolute }}">
   <script type="application/ld+json">{{ {kind:kind, page:page, title:title, lang:lang, image:image, canonicalPath:canonicalPath, seoTitle:seoTitle, seoDescription:seoDescription} | schema | safe }}</script>
   <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
-  <script defer src="{{ '/assets/analytics.js' | url }}" data-origin="{{ analyticsOrigin }}"></script>
+  <script defer src="{{ '/assets/analytics.js' | url }}" data-origin="{{ analyticsOrigin }}"
+    {% if id == "path" %}data-path="overview"{% elif kind == "path" %}data-chapter="{{ id | escape }}"{% endif %}></script>
   {% if id == "vibe-buddhism" %}<script defer src="{{ '/assets/main.js' | url }}"></script>{% endif %}
+  {% if id == "path" or kind == "path" %}
+    <link rel="stylesheet" href="{{ '/assets/journey.css' | url }}">
+    <script defer src="{{ '/assets/journey.js' | url }}"></script>
+  {% endif %}
 </head>
 <body id="top">
   {{ content | safe }}

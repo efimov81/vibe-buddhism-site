@@ -24,6 +24,7 @@ layout: base.njk
     <a href="#truth"> {{ v.truth }} </a><a href="#path"> {{ v.path }} </a
     ><a href="#wisdom"> {{ v.wisdom }} </a><a href="#oracle"> {{ v.oracle }} </a
     ><a href="#founder"> {{ v.founder }} </a>
+    <a href="{{ (ui.prefix + 'path/') | url }}">{{ journey[lang].title }}</a>
   </nav>
   <button id="sound" data-on="{{ v.on | escape }}" data-off="{{ v.off | escape }}" aria-label="{{ v.sound | escape }}" aria-pressed="false">
     <svg

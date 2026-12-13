@@ -4,6 +4,7 @@ window.trackVibe = (() => {
   const noop = () => {};
   if (location.origin !== document.currentScript.dataset.origin || !/^G-[A-Z0-9]+$/.test(id))
     return noop;
+  const { path, chapter } = document.currentScript.dataset;
   const key = "vibe.analytics.v1";
   const prefs = document.querySelector("#privacy");
   const panel = document.querySelector("#consent");
@@ -41,6 +42,8 @@ window.trackVibe = (() => {
       allow_ad_personalization_signals: false,
       ...(debug ? { debug_mode: true } : {}),
     });
+    if (path) gtag("event", "master_path_view", { send_to: id });
+    if (chapter) gtag("event", "master_chapter_open", { chapter_id: chapter, send_to: id });
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;

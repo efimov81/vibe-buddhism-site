@@ -1,0 +1,63 @@
+# ROGA & KOPYTA AI
+
+Статическое портфолио на Eleventy. Первый проект — [Vibe Buddhism](https://efimov81.github.io/vibe-buddhism-site/ru/projects/vibe-buddhism/). Ссылка указывает целевой адрес после публикации.
+
+## Запуск
+
+Нужны Node.js 24 и npm. Из корня репозитория выполните
+
+```sh
+npm ci
+npx playwright install chromium
+npm run dev
+```
+
+Сайт откроется по адресу http://localhost:8080/ с автоматическим обновлением.
+Главная на английском доступна по `/` и `/en/`, на русском по `/ru/`, на китайском по `/zh/`.
+У Vibe Buddhism ссылки на переводы и портфолио находятся в подвале.
+
+## Новый материал
+
+```sh
+npm run new:project -- example-project
+npm run new:article -- example-article
+```
+
+Каждая команда создаёт три Markdown-черновика в соответствующих каталогах
+`src/{en,ru,zh}/{projects,articles}/`. Заполните YAML и текст после второго разделителя
+`---`. Положите иллюстрацию в `src/assets/`, задайте путь от `/assets/`. Для публикации
+конкретного перевода задайте `draft: false`. Черновики скрыты и в dev. Чтобы добавить перевод
+существующей публикации, скопируйте Markdown в нужный языковой каталог, сохраните
+`id` и `kind`, измените `lang`, переведите текст и SEO. Допустимо изменить `slug`.
+Подробнее в [правилах контента](docs/standards/CONTENT_STANDARDS.md).
+
+## Проверка и сборка
+
+Остановите dev перед сборкой, обе команды используют `_site/`.
+
+```sh
+npm run format
+npm run lint
+npm run check
+npm run build
+npm run verify
+npm test
+npm run preview
+```
+
+`check` запускает ESLint, Prettier в режиме проверки и валидацию контента.
+`build` пересоздаёт `_site/`, `verify` проверяет production HTML и XML.
+`npm test` использует собранный сайт и запускает preview на порту 8081.
+Для ручной проверки откройте http://localhost:8081/vibe-buddhism-site/.
+Dev-сборку можно проверить командой `node scripts/verify.js` при работающем dev.
+Команды сборки и проверок рассчитаны на Linux или WSL.
+
+## GitHub Pages
+
+Владелец один раз выбирает **Repository → Settings → Pages → Build and deployment → Source → GitHub Actions**.
+После push в `main` или ручного запуска **Actions → Deploy Pages → Run workflow**
+GitHub собирает и тестирует сайт, затем публикует артефакт `_site/`.
+Проверьте успешный deploy и [главную](https://efimov81.github.io/vibe-buddhism-site/).
+Для смены адреса измените `site.js`. ChatGPT Sites не синхронизируется.
+
+См. [архитектуру](docs/architecture/ARCHITECTURE.md) и [отчёт T001](docs/tasks/reports/T001-report.md).

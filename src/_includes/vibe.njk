@@ -1,0 +1,174 @@
+---
+layout: base.njk
+---
+{% set v = vibe[lang] %}
+{% set ui = languages[lang] %}
+<header>
+  <a class="brand" href="#top"
+    ><svg viewBox="0 0 100 100" width="46" aria-hidden="true">
+      <defs>
+        <filter id="brush">
+          <feTurbulence baseFrequency=".17" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
+        </filter>
+      </defs>
+      <g id="enso" filter="url(#brush)" fill="currentColor">
+        <path
+          d="M81 22 C52 -13 0 14 6 58 S79 113 93 58 Q98 29 68 17 C108 49 73 91 42 79 C4 63 25 0 81 22 M75 16 C32 -9 -5 34 14 68 C-7 23 43 -5 75 16"
+        />
+      </g>
+      <circle cx="53" cy="48" r="8" fill="#bb5427" /></svg
+    >Vibe Buddhism</a
+  >
+  <nav>
+    <a href="#truth"> {{ v.truth }} </a><a href="#path"> {{ v.path }} </a
+    ><a href="#wisdom"> {{ v.wisdom }} </a><a href="#oracle"> {{ v.oracle }} </a
+    ><a href="#founder"> {{ v.founder }} </a>
+  </nav>
+  <button id="sound" data-on="{{ v.on | escape }}" data-off="{{ v.off | escape }}" aria-label="{{ v.sound | escape }}" aria-pressed="false">
+    <svg
+      width="25"
+      height="24"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    >
+      <path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4" /></svg
+    ><span> {{ v.off }} </span></button
+  ><button id="menu" aria-label="{{ v.menu | escape }}" aria-expanded="false">☰</button>
+</header>
+<main>
+  <div class="hero">
+    <img
+      src="{{ image | url }}"
+      alt="{{ v.alt | escape }}"
+    />
+    <div class="copy">
+      <h1>VIBE<br />BUDDHISM</h1>
+      <em>{{ v.motto | escape }}</em>
+      <div class="rule"></div>
+      <h3> {{ v.intro }} </h3>
+      {{ content | safe }}
+      <div class="actions">
+        <a class="cta" href="#truth"> {{ v.begin }} <span>→</span></a
+        ><button id="release"> {{ v.release }} </button>
+      </div>
+    </div>
+  </div>
+  <section id="truth">
+    <small>{{ v.truthLabel | escape }}</small>
+    <h2> {{ v.truths }} <br /> {{ v.coding }} </h2>
+    <div class="grid">
+      <article>
+        I
+        <h3> {{ v.suffering }} </h3>
+        <p> {{ v.sufferingBody }} </p>
+      </article>
+      <article>
+        II
+        <h3> {{ v.cause }} </h3>
+        <p> {{ v.causeBody }} </p>
+      </article>
+      <article>
+        III
+        <h3> {{ v.freedom }} </h3>
+        <p> {{ v.freedomBody }} </p>
+      </article>
+      <article>
+        IV
+        <h3> {{ v.way }} </h3>
+        <p> {{ v.wayBody }} </p>
+      </article>
+    </div>
+  </section>
+  <section id="path">
+    <small>{{ v.pathLabel | escape }}</small>
+    <h2> {{ v.eight }} </h2>
+    <ol>
+      {% for title, detail in v.steps %}
+        <li>{{ title }}<span>{{ detail }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section id="wisdom">
+    <svg class="bamboo" viewBox="0 0 300 400" aria-hidden="true">
+      <g filter="url(#brush)" fill="#444633">
+        <path
+          d="M8 402L58 204L73 202L30 402M60 200L130 -5H139L74 199M68 210Q160 120 265 134Q157 119 68 201M145 145Q209 143 241 242Q185 170 145 145M122 156Q165 216 150 280Q127 210 122 156M191 134Q227 85 295 79Q241 122 191 134M202 134Q254 133 298 178Q244 165 202 134M96 98Q139 14 221 3Q154 38 96 98M96 96Q63 44 83 0Q99 49 96 96"
+        />
+      </g></svg
+    ><small>{{ v.wisdomLabel | escape }}</small>
+    <h2> {{ v.master }} </h2>
+    <blockquote aria-live="polite">
+      {% for saying in v.sayings %}
+        <span{% if not loop.first %} hidden{% endif %}>{{ saying }}</span>
+      {% endfor %}
+    </blockquote>
+    <button aria-label="{{ v.prev | escape }}" id="prev">←</button
+    ><output></output
+    ><button aria-label="{{ v.next | escape }}" id="next">→</button>
+  </section>
+  <section>
+    <small>{{ v.stagesLabel | escape }}</small>
+    <h2> {{ v.stages }} </h2>
+    <div class="grid">
+      <article>
+        一
+        <h3> {{ v.novice }} </h3>
+        <p> {{ v.noviceBody }} </p>
+      </article>
+      <article>
+        二
+        <h3> {{ v.student }} </h3>
+        <p> {{ v.studentBody }} </p>
+      </article>
+      <article>
+        三
+        <h3> {{ v.expert }} </h3>
+        <p> {{ v.expertBody }} </p>
+      </article>
+      <article>
+        四
+        <h3> {{ v.enlightened }} </h3>
+        <p> {{ v.enlightenedBody }} </p>
+      </article>
+    </div>
+  </section>
+  <section id="oracle">
+    <small>{{ v.practiceLabel | escape }}</small>
+    <h2> {{ v.daily }} </h2>
+    <label for="issue"> {{ v.worry }} </label
+    ><select id="issue">
+      <option value=""> {{ v.choose }} </option>
+      {% for key, issue in v.issues %}
+        <option value="{{ key }}" data-answer="{{ issue.answer | escape }}">{{ issue.title }}</option>
+      {% endfor %}
+    </select>
+    <blockquote aria-live="polite"></blockquote>
+  </section>
+  <section id="founder">
+    <small> {{ v.author }} </small>
+    <h2> {{ v.name }} </h2>
+    <p> {{ v.bio }} </p>
+    <p> {{ v.journey }} </p>
+    <p> {{ v.skill }} </p>
+    <h3> {{ v.pay }} </h3>
+    <p> {{ v.money }} </p>
+  </section>
+  <section>
+    <svg viewBox="0 0 100 100" width="90"><use href="#enso" /></svg>
+    <h2> {{ v.final }} </h2>
+    <button class="cta" id="finish"> {{ v.finish }} </button>
+  </section>
+</main>
+<footer>
+  {{ v.initiative | escape }}
+  <p> {{ v.bugs }} </p> {{ v.disclaimer }} {% include "links.njk" %}
+</footer>
+<dialog data-project="{{ v.project | escape }}" data-released="{{ v.released | escape }}" data-awake="{{ v.awake | escape }}" data-browser="{{ v.browser | escape }}">
+  <svg viewBox="0 0 100 100" width="80"><use href="#enso" /></svg>
+  <h3></h3>
+  <p></p>
+  <form method="dialog"><button> {{ v.back }} </button></form>
+</dialog>
+  

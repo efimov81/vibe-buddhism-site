@@ -460,3 +460,46 @@ dialog.release h3 {
 #consent p:empty {
   margin: 12px 0;
 }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2em;
+  justify-content: center;
+  margin: 1em auto;
+  font:
+    16px/1.6 Arial,
+    sans-serif;
+}
+.links [aria-current],
+.portfolio a:hover {
+  color: var(--rust);
+  text-decoration: underline;
+}
+.portfolio {
+  width: min(88%, 800px);
+  margin: 5vw auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.portfolio .brand {
+  justify-content: center;
+  font-size: clamp(23px, 4vw, 36px);
+}
+.portfolio h1 {
+  font-size: clamp(40px, 6vw, 80px);
+  margin: 0.7em auto;
+}
+.portfolio img {
+  display: block;
+  width: 100%;
+  margin: 1em auto;
+}
+.portfolio article h2 {
+  margin-bottom: 0.3em;
+}
+:lang(zh-CN) {
+  line-break: strict;
+}
+html[lang="zh-CN"] body {
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif;
+}

@@ -1,0 +1,32 @@
+{% set ui = languages[lang] %}
+{% set versions = collections.all | translations(id) %}
+{% set canonical = canonicalPath | absolute %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ seoTitle | escape }}</title>
+  <meta name="description" content="{{ seoDescription | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {% for item in versions %}
+    <link rel="alternate" hreflang="{{ item.data.lang }}" href="{{ item.url | absolute }}">
+    {% if loop.first %}
+      <link rel="alternate" hreflang="x-default" href="{{ item.url | absolute }}">
+    {% endif %}
+  {% endfor %}
+  <meta property="og:type" content="{% if kind == 'articles' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ seoTitle | escape }}">
+  <meta property="og:description" content="{{ seoDescription | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ (image or '/assets/zen.png') | absolute }}">
+  <script type="application/ld+json">{{ {kind:kind, page:page, title:title, lang:lang, image:image, canonicalPath:canonicalPath, seoTitle:seoTitle, seoDescription:seoDescription} | schema | safe }}</script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  <script defer src="{{ '/assets/analytics.js' | url }}" data-origin="{{ analyticsOrigin }}"></script>
+  {% if id == "vibe-buddhism" %}<script defer src="{{ '/assets/main.js' | url }}"></script>{% endif %}
+</head>
+<body id="top">
+  {{ content | safe }}
+  {% include "consent.njk" %}
+</body>
+</html>

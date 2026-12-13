@@ -1,0 +1,15 @@
+<aside
+  id="consent" hidden aria-label="{{ ui.privacy | escape }}"
+  data-error="{{ ui.error | escape }}"
+  data-enabled="{{ ui.enabled | escape }}"
+  data-disabled="{{ ui.disabled | escape }}"
+>
+  {{ ui.consent | escape }}
+  <a
+    href="https://policies.google.com/privacy?hl={{ lang }}"
+    target="_blank"
+    rel="noopener noreferrer"
+  >{{ ui.policy }}</a>
+  <p></p>
+  <button id="allow">{{ ui.allow }}</button><button id="deny">{{ ui.deny }}</button>
+</aside>

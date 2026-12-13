@@ -1,0 +1,11 @@
+<div class="links">
+  <a href="{{ ui.root | url }}">{{ ui.home }}</a>
+  <a href="{{ (ui.prefix + 'projects/') | url }}">{{ ui.projects }}</a>
+  <a href="{{ (ui.prefix + 'articles/') | url }}">{{ ui.articles }}</a>
+</div>
+<div class="links">
+  {% for item in collections.all | translations(id) %}
+    <a lang="{{ item.data.lang }}" hreflang="{{ item.data.lang }}" href="{{ item.url | url }}"{% if lang == item.data.lang %} aria-current="page"{% endif %}>{{ languages[item.data.lang].label }}</a>
+  {% endfor %}
+</div>
+<button hidden id="privacy">{{ ui.privacy }}</button>

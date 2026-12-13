@@ -1,0 +1,99 @@
+import { test, expect } from "@playwright/test";
+import languages from "../src/_data/languages.json" with { type: "json" };
+import vibe from "../src/_data/vibe.json" with { type: "json" };
+import { production } from "../site.js";
+for (const width of [390, 1440])
+  for (const [lang, ui] of Object.entries(languages)) {
+    test(lang + " " + width, async ({ page, baseURL }) => {
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (response) => {
+        if (response.status() >= 400) errors.push(response.url());
+      });
+      page.on("requestfailed", (request) => errors.push(request.url()));
+      page.on("request", (request) => {
+        if (request.url().includes("google")) errors.push(request.url());
+      });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("./");
+      await page.locator('a[hreflang="' + lang + '"]').click();
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await page.getByText(ui.articles, { exact: true }).first().click();
+      await expect(page).toHaveURL(baseURL + ui.prefix.slice(1) + "articles/");
+      await page.getByText(ui.projects, { exact: true }).first().click();
+      await page.locator('article a[href$="/vibe-buddhism/"]').click();
+      const v = vibe[lang];
+      await expect(page.locator(".hero img")).toHaveJSProperty("complete", true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.locator("#sound").click();
+      await expect(page.locator("#sound")).toHaveAttribute("aria-pressed", "true");
+      await page.locator("#sound").click();
+      await expect(page.locator("#sound")).toHaveAttribute("aria-pressed", "false");
+      if (width < 950) await page.locator("#menu").click();
+      await page.locator('nav a[href="#path"]').click();
+      await expect(page).toHaveURL(/#path$/);
+      await expect(page.locator("li")).toHaveCount(8);
+      await page.click("#prev");
+      await expect(page.locator("#wisdom span:visible")).toHaveText(v.sayings[7]);
+      await page.click("#next");
+      await expect(page.locator("#wisdom span:visible")).toHaveText(v.sayings[0]);
+      for (const [id, issue] of Object.entries(v.issues)) {
+        await page.selectOption("#issue", id);
+        await expect(page.locator("#oracle blockquote")).toHaveText(issue.answer);
+      }
+      for (const [button, message] of [
+        ["release", v.released],
+        ["finish", v.browser],
+      ]) {
+        await page.click("#" + button);
+        await expect(page.locator("dialog p")).toHaveText(message);
+        await page.click("dialog button");
+      }
+      await page.locator('footer a[hreflang="en"]').click();
+      await expect(page).toHaveURL(baseURL + "en/projects/vibe-buddhism/");
+      expect(errors).toEqual([]);
+    });
+  }
+test("consent and event delivery with intercepted GA", async ({ page, baseURL }) => {
+  let loads = 0;
+  await page.route(production.href + "**", async (route) => {
+    const local = route.request().url().replace(production.href, baseURL);
+    await route.fulfill({ response: await page.request.get(local) });
+  });
+  await page.route("https://www.googletagmanager.com/**", (route) => {
+    loads++;
+    return route.fulfill({ body: "", contentType: "application/javascript" });
+  });
+  await page.goto(production.href + "ru/projects/vibe-buddhism/?utm_source=private");
+  await page.click("#deny");
+  expect(loads).toBe(0);
+  await page.click("#privacy");
+  await page.click("#allow");
+  await page.click("#privacy");
+  await page.click("#allow");
+  await page.click("#next");
+  await expect.poll(() => loads).toBe(1);
+  const events = await page.evaluate(() => window.dataLayer.map((item) => Array.from(item)));
+  expect(events.filter((e) => e[0] === "config")).toHaveLength(1);
+  expect(JSON.stringify(events)).not.toContain("private");
+  expect(events.at(-1)[1]).toBe("wisdom_next");
+});
+test.describe("Static HTML", () => {
+  test.use({ javaScriptEnabled: false });
+  test("content and translations work without scripts", async ({ page }) => {
+    await page.goto("ru/projects/vibe-buddhism/");
+    await expect(page.locator("li")).toHaveCount(8);
+    await expect(page.locator("#wisdom span").first()).toHaveText(vibe.ru.sayings[0]);
+    await page.locator('a[hreflang="zh-CN"]').click();
+    await expect(page.locator("#founder h2")).toHaveText(vibe["zh-CN"].name);
+  });
+});
+test("project remains usable when analytics is blocked", async ({ page }) => {
+  await page.route("**/assets/analytics.js", (route) => route.abort());
+  await page.goto("en/projects/vibe-buddhism/");
+  await page.click("#release");
+  await expect(page.locator("dialog p")).toHaveText(vibe.en.released);
+  await page.click("dialog button");
+  await page.click("#next");
+  await expect(page.locator("#wisdom span:visible")).toHaveText(vibe.en.sayings[1]);
+});

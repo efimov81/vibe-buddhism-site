@@ -2,7 +2,8 @@
 window.trackVibe = (() => {
   const id = "G-HTQXK3ST72";
   const noop = () => {};
-  if (!/^G-[A-Z0-9]+$/.test(id)) return noop;
+  if (location.origin !== document.currentScript.dataset.origin || !/^G-[A-Z0-9]+$/.test(id))
+    return noop;
   const key = "vibe.analytics.v1";
   const prefs = document.querySelector("#privacy");
   const panel = document.querySelector("#consent");
@@ -10,20 +11,6 @@ window.trackVibe = (() => {
   const landing = new URL(location.href);
   const debug = landing.searchParams.get("ga_debug") === "1";
   const page = new URL(landing.pathname, landing.origin);
-  for (const name of [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_id",
-    "utm_term",
-    "utm_content",
-    "utm_source_platform",
-    "utm_creative_format",
-    "utm_marketing_tactic",
-  ]) {
-    if (landing.searchParams.has(name))
-      page.searchParams.set(name, landing.searchParams.get(name));
-  }
   let referrer = "";
   try {
     referrer = new URL(document.referrer).origin + "/";
@@ -59,7 +46,7 @@ window.trackVibe = (() => {
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
     script.onerror = () => {
       enabled = false;
-      status.textContent = "Не удалось загрузить Google Analytics.";
+      status.textContent = panel.dataset.error;
     };
     document.head.append(script);
   }
@@ -67,10 +54,7 @@ window.trackVibe = (() => {
     panel.hidden = true;
     window["ga-disable-" + id] = !allow;
     try {
-      localStorage.setItem(
-        key,
-        JSON.stringify({ allow, expires: Date.now() + 15552000000 }),
-      );
+      localStorage.setItem(key, JSON.stringify({ allow, expires: Date.now() + 15552000000 }));
     } catch {
       /* Session only. */
     }
@@ -90,9 +74,7 @@ window.trackVibe = (() => {
   }
   prefs.hidden = false;
   prefs.onclick = () => {
-    status.textContent = enabled
-      ? "Аналитика включена. Согласие можно отозвать."
-      : "Аналитика выключена.";
+    status.textContent = enabled ? panel.dataset.enabled : panel.dataset.disabled;
     panel.hidden = false;
     panel.querySelector("button").focus();
   };

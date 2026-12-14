@@ -6,7 +6,7 @@ Eleventy читает Markdown в src. Общие данные из _data и YAM
 Фильтр listing выбирает тип и язык, translations связывает опубликованные страницы по id.
 
 Внешний шаблон base.njk задаёт HTML, SEO, JSON-LD и загрузку аналитики.
-Он подключает header.njk и footer.njk. Переключатель языков вынесен в links.njk.
+Он подключает header.njk и footer.njk. Оба вызывают макрос languageSwitcher из language-switcher.njk с параметром variant. На корневой странице language.ts выбирает язык по сохранённому выбору или настройкам браузера. Английская ссылка переключателя ведёт на явный адрес `/en/`, канонический адрес остаётся `/`.
 В src/_includes/layouts расположены шаблоны страниц. Каталоги article-list.njk
 и project-list.njk вызывают макросы карточек из src/_includes/components.
 Отдельные материалы используют article.njk и project.njk. Главная vibe.njk сохраняет композицию главной, берёт вводный текст из Markdown, секции и интерактивные сообщения из vibe.json.

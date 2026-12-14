@@ -17,7 +17,7 @@ for (const width of [390, 1440])
       });
       await page.setViewportSize({ width, height: 900 });
       await page.goto("./");
-      await page.locator('a[hreflang="' + lang + '"]').click();
+      await page.locator('footer a[hreflang="' + lang + '"]').click();
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator(".hero")).toBeVisible();
       const openMenu = async () => {
@@ -80,7 +80,7 @@ for (const width of [390, 1440])
       await expect(backToTop).toBeHidden();
       await expect(page.locator("header")).toBeInViewport();
       await page.locator('footer a[hreflang="en"]').click();
-      await expect(page).toHaveURL(baseURL ?? "");
+      await expect(page).toHaveURL(baseURL + "en/");
       expect(errors).toEqual([]);
     });
   }
@@ -119,7 +119,7 @@ test.describe("Static HTML", () => {
     await page.goto("ru/");
     await expect(page.locator("li")).toHaveCount(8);
     await expect(page.locator("#wisdom span").first()).toHaveText(vibe.ru.sayings[0]);
-    await page.locator('a[hreflang="zh-CN"]').click();
+    await page.locator('footer a[hreflang="zh-CN"]').click();
     await expect(page.locator("#founder h2")).toHaveText(vibe["zh-CN"].name);
   });
 });

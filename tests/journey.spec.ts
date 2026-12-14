@@ -73,7 +73,7 @@ for (const lang of languageCodes) {
 
       await page.click('a[rel="prev"]');
       await expect(page.locator("h1")).toHaveText(live[live.length - 2].data.title);
-      const translation = page.locator("a[hreflang]:not([aria-current])").first();
+      const translation = page.locator("footer a[hreflang]:not([aria-current])").first();
       const translatedURL = await translation.getAttribute("href");
       if (!translatedURL) throw Error("Missing translation");
       await translation.click();

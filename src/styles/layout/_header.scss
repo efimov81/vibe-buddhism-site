@@ -116,3 +116,18 @@ header nav [aria-current] {
     display: none;
   }
 }
+
+@media (max-width: t.$mobile) {
+  header {
+    gap: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+    line-height: 1.1;
+  }
+
+  .brand svg {
+    flex-shrink: 0;
+  }
+}

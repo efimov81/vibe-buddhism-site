@@ -1,0 +1,16 @@
+{% macro languageSwitcher(variant, versions, languages, lang) %}
+  {% if variant == "header" %}
+    <details class="language-dropdown">
+      <summary>{{ languages[lang].label }}</summary>
+  {% endif %}
+  <div class="language-switcher language-switcher-{{ variant }}">
+    {% for item in versions %}
+      {% set code = item.data.lang %}
+      {% set target = languages[code].prefix if item.url == "/" else item.url %}
+      <a lang="{{ code }}" hreflang="{{ code }}" href="{{ target | url }}"{% if lang == code %} aria-current="page"{% endif %}>{{ languages[code].label }}</a>
+    {% endfor %}
+  </div>
+  {% if variant == "header" %}
+    </details>
+  {% endif %}
+{% endmacro %}

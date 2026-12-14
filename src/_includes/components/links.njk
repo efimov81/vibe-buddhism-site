@@ -1,6 +1,0 @@
-<div class="links">
-  {% for item in versions %}
-    <a lang="{{ item.data.lang }}" hreflang="{{ item.data.lang }}" href="{{ item.url | url }}"{% if lang == item.data.lang %} aria-current="page"{% endif %}>{{ languages[item.data.lang].label }}</a>
-  {% endfor %}
-</div>
-<button hidden id="privacy">{{ ui.privacy }}</button>

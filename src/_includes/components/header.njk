@@ -36,5 +36,6 @@
       <path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4" /></svg
     ><span> {{ v.off }} </span></button>
   {% endif %}
+  {{ languageSwitcher("header", versions, languages, lang) }}
   <button id="menu" aria-controls="navigation" aria-label="{{ v.menu | escape }}" aria-expanded="false">☰</button>
 </header>

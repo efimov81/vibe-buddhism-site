@@ -53,7 +53,8 @@ for (const [url, d] of pages) {
     "main",
     "footer",
     "h1",
-    "header [aria-current]",
+    "header [aria-current]:not([hreflang])",
+    "header [hreflang][aria-current]",
     "footer [aria-current]",
     "script[data-origin]",
   ]) {
@@ -72,11 +73,18 @@ for (const [url, d] of pages) {
     .filter(([, p]) => p.id === d.id && !p.alias)
     .sort((a, b) => a[1].lang.localeCompare(b[1].lang));
   assert.equal($("link[hreflang]").length, versions.length + 1);
-  assert.equal($("a[hreflang]").length, versions.length);
+  assert.equal($("a[hreflang]").length, 2 * versions.length);
   assert.equal($("[hreflang=x-default]").attr("href"), versions[0][0]);
   for (const [target, p] of versions) {
     assert.equal($('link[hreflang="' + p.lang + '"]').attr("href"), target);
-    assert.equal($('a[hreflang="' + p.lang + '"]').attr("href"), new URL(target).pathname);
+    for (const region of ["header", "footer"]) {
+      const link = $(region + ' a[hreflang="' + p.lang + '"]');
+      assert.equal(link.length, 1);
+      assert.equal(
+        link.attr("href"),
+        new URL(target === base.href ? absolute(languages.en.prefix) : target).pathname,
+      );
+    }
   }
   for (const el of $("[href],[src],[property='og:image']").toArray()) {
     const raw = el.attribs.href ?? el.attribs.src ?? el.attribs.content;

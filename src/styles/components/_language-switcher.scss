@@ -1,0 +1,42 @@
+@use "../abstracts/mixins";
+@use "../abstracts/tokens" as t;
+
+.language-dropdown {
+  position: relative;
+  white-space: nowrap;
+}
+
+.language-dropdown summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+.language-switcher-header {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  background: t.$paper;
+  border: t.$divider;
+  box-shadow: 0 6px 16px #29282114;
+}
+
+.language-switcher-header a {
+  display: block;
+  padding: 12px 20px;
+}
+
+.language-switcher-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2em;
+  justify-content: center;
+  margin: 1em auto;
+
+  @include mixins.body-font;
+}
+
+.language-switcher [aria-current] {
+  color: var(--rust);
+  text-decoration: underline;
+}

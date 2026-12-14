@@ -1,3 +1,4 @@
+{% from "components/language-switcher.njk" import languageSwitcher %}
 {% set v = vibe[lang] %}
 {% set ui = languages[lang] %}
 {% set versions = collections.all | translations(id) %}
@@ -33,7 +34,7 @@
     <script type="module" src="{{ '/assets/journey.js' | url }}"></script>
   {% endif %}
 </head>
-<body id="top">
+<body id="top"{% if page.url == "/" %} data-site-root{% endif %}>
   {% include "components/header.njk" %}
   {{ content | safe }}
   {% include "components/footer.njk" %}

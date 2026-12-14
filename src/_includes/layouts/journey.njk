@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+---
+{% from "components/journey-card.njk" import journeyCard %}
+{% set ui = languages[lang] %}
+{% set words = journey[lang] %}
+{% set entries = collections.all | chapters(lang) %}
+<main class="portfolio journey">
+  <div class="summit">
+    <img src="{{ image | url }}" width="1200" height="800" alt="{{ words.alt | escape }}">
+    <div>
+      <h1>{{ title | escape }}</h1>
+      <p>{{ words.subtitle }}</p>
+    </div>
+  </div>
+  <div class="intro">{{ content | safe }}</div>
+  <div class="exports">
+    <button hidden id="copy-path" data-done="{{ words.copied }}" data-manual="{{ words.manual }}">
+      {{ words.copy }}
+    </button>
+    <a download href="{{ (ui.prefix + 'path/biography.md') | url }}">{{ words.download }}</a>
+  </div>
+  <div id="copy-status" role="status"></div>
+  <textarea readonly hidden aria-label="{{ words.copy }}">{{ entries | biography(lang) | escape }}</textarea>
+  {% for entry in entries %}
+    {{ journeyCard(entry, words) }}
+  {% endfor %}
+</main>

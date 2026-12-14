@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+{% from "components/project-card.njk" import projectCard %}
+{% set ui = languages[lang] %}
+<main class="portfolio">
+  <h1>{{ title | escape }}</h1>
+  <p>{{ seoDescription }}</p>
+  {% for item in collections.all | listing(id, lang) %}
+    {{ projectCard(item) }}
+  {% else %}
+    <p>{{ ui.empty }}</p>
+  {% endfor %}
+</main>

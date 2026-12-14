@@ -33,7 +33,7 @@
    `path-example`. Задайте уникальный положительный `order`. Порядок задаётся
    числом независимо от даты. Нумерация сохраняет места скрытых глав.
 2. Скопируйте `src/ru/path/novice.md` в `src/ru/path/example.md`.
-   Сохраните `layout: portfolio.njk` и `kind: path`. Задайте тот же `id`, что и в
+   Сохраните `layout: layouts/journey-chapter.njk` и `kind: path`. Задайте тот же `id`, что и в
    timeline.json, свой `slug`, `lang: ru`, сначала `draft: true`.
    Пара id и lang уникальна. Для переводов используйте каталоги en и zh,
    языки en и zh-CN. Переводы связываются по id, slug может отличаться.

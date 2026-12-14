@@ -1,5 +1,5 @@
 ---
-layout: portfolio.njk
+layout: layouts/article-list.njk
 id: articles
 lang: ru
 title: Статьи

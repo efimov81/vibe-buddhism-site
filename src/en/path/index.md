@@ -1,5 +1,5 @@
 ---
-layout: "portfolio.njk"
+layout: "layouts/journey.njk"
 id: "path"
 lang: "en"
 title: "The Master's Path"

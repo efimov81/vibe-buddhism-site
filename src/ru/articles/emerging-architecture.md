@@ -1,5 +1,5 @@
 ---
-layout: portfolio.njk
+layout: layouts/article.njk
 kind: articles
 id: articles-emerging-architecture
 slug: "emerging-architecture"

@@ -7,7 +7,9 @@ Eleventy читает Markdown в src. Общие данные из _data и YAM
 
 Внешний шаблон base.njk задаёт HTML, SEO, JSON-LD и загрузку аналитики.
 Он подключает header.njk и footer.njk. Переключатель языков вынесен в links.njk.
-portfolio.njk отображает списки и материалы. vibe.njk сохраняет композицию главной, берёт вводный текст из Markdown, секции и интерактивные сообщения из vibe.json.
+В src/_includes/layouts расположены шаблоны страниц. Каталоги article-list.njk
+и project-list.njk вызывают макросы карточек из src/_includes/components.
+Отдельные материалы используют article.njk и project.njk. Главная vibe.njk сохраняет композицию главной, берёт вводный текст из Markdown, секции и интерактивные сообщения из vibe.json.
 Иллюстрации копируются из src/assets. Шаблон src/style.11ty.js компилирует
 src/styles/main.scss через Dart Sass в один файл `_site/assets/style.css`.
 Eleventy отслеживает весь каталог src/styles. Компилятор TypeScript пишет модули в _site/assets.
@@ -24,8 +26,9 @@ GA4 запускается только на production origin после сог
 
 ## Путь мастера
 
-Главам соответствует kind path. Общий шаблон portfolio.njk подключает journey.njk
-для хронологии и глав. Фильтр chapters из scripts/journey.ts выбирает опубликованные
+Главам соответствует kind path. Хронология использует journey.njk, отдельная глава —
+journey-chapter.njk. Фильтр chapterPage получает текущую главу и соседей
+из результата chapters. Фильтр chapters из scripts/journey.ts выбирает опубликованные
 элементы collections.all нужного языка, связывает их с timeline.json по id и
 сортирует по order. Тот же массив используется для переходов и экспорта.
 Фильтр biography строит краткую текстовую копию либо полную версию из page.rawInput.

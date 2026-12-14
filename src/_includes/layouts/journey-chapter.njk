@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+---
+{% from "components/journey-details.njk" import facts, lessons %}
+{% set ui = languages[lang] %}
+{% set words = journey[lang] %}
+{% set chapter = collections.all | chapterPage(lang, id) %}
+{% set entry = chapter.current %}
+<main class="portfolio journey">
+  {{ facts(entry, words) }}
+  <h1>{{ title | escape }}</h1>
+  <img class="cover" src="{{ image | url }}" width="1200" height="800" alt="{{ alt | escape }}">
+  <div class="story prose">
+    <p class="lead">{{ summary | escape }}</p>
+    {{ content | safe }}
+    <dl>
+      <dt>{{ words.focus }}</dt>
+      <dd>{{ focus | join(" · ") | escape }}</dd>
+    </dl>
+    {{ lessons(entry, words) }}
+    {% if entry.related.length %}
+      <h2>{{ words.related }}</h2>
+      {% for item in entry.related %}
+        <a class="read" href="{{ item.url | url }}">{{ item.data.title | escape }} ↗</a>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <nav class="chapter-nav" aria-label="{{ words.title }}">
+    {% if chapter.previous %}
+      <a rel="prev" href="{{ chapter.previous.url | url }}">← {{ words.previous }}</a>
+    {% endif %}
+    <a href="{{ (ui.prefix + 'path/') | url }}">{{ words.back }}</a>
+    {% if chapter.next %}
+      <a rel="next" href="{{ chapter.next.url | url }}">{{ words.next }} →</a>
+    {% endif %}
+  </nav>
+</main>

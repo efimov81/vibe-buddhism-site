@@ -1,5 +1,5 @@
 ---
-layout: "portfolio.njk"
+layout: "layouts/journey.njk"
 id: "path"
 lang: "ru"
 title: "Путь мастера"

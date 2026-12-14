@@ -1,5 +1,5 @@
 ---
-layout: "portfolio.njk"
+layout: "layouts/journey-chapter.njk"
 kind: "path"
 id: "path-artificial-mind"
 lang: "ru"

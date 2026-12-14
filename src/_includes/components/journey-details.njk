@@ -1,0 +1,15 @@
+{% macro facts(entry, words) %}
+  <small>{% if entry.lang == "zh-CN" %}第 {{ entry.number }} {{ words.chapter }}{% else %}{{ words.chapter }} {{ entry.number }}{% endif %}</small>
+  {% if entry.byline %}<div class="period">{{ entry.byline | escape }}</div>{% endif %}
+{% endmacro %}
+{% macro lessons(entry, words) %}
+  <dl>
+    {% if entry.technologies.length %}
+      <dt>{{ words.technologies }}</dt>
+      <dd>{{ entry.technologies | join(" · ") | escape }}</dd>
+    {% endif %}
+    <dt>{{ words.experience }}</dt>
+    <dd>{{ entry.experience | escape }}</dd>
+  </dl>
+  <blockquote class="epigraph">{{ entry.epigraph | escape }}</blockquote>
+{% endmacro %}

@@ -44,6 +44,10 @@ test("CLI, draft exclusion, partial translations and technical Markdown in Chrom
       assert(output.includes(file), output + file);
       const path = cwd + "/" + file;
       const { data } = matter(readFileSync(path, "utf8"));
+      assert.equal(
+        data.layout,
+        kind === "projects" ? "layouts/project.njk" : "layouts/article.njk",
+      );
       assert.equal(data.lang, lang);
       assert.equal(data.slug, "demo");
       assert.equal(data.id, kind + "-demo");

@@ -1,5 +1,5 @@
 ---
-layout: portfolio.njk
+layout: layouts/project-list.njk
 id: projects
 lang: en
 title: Projects

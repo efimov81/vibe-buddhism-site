@@ -1,5 +1,5 @@
 ---
-layout: portfolio.njk
+layout: layouts/article.njk
 kind: articles
 id: articles-harness-engineering
 slug: "harness-engineering"

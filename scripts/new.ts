@@ -31,7 +31,7 @@ for (const { lang, path } of files) {
   writeFileSync(
     path,
     `---
-layout: portfolio.njk
+layout: layouts/${kind === "projects" ? "project" : "article"}.njk
 kind: ${kind}
 id: ${kind}-${slug}
 slug: "${slug}"

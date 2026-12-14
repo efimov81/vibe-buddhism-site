@@ -1,5 +1,5 @@
 ---
-layout: portfolio.njk
+layout: layouts/project.njk
 id: vibe-buddhism
 slug: vibe-buddhism
 kind: projects

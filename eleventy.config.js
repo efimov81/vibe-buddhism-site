@@ -2,7 +2,7 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { base, production, absolute } from "./site.ts";
-import { chapters, biography } from "./scripts/journey.ts";
+import { chapters, chapterPage, biography } from "./scripts/journey.ts";
 export default function (config) {
   config.addPlugin(syntaxHighlight, { templateFormats: ["md"], preAttributes: { tabindex: 0 } });
   config.amendLibrary("md", (md) => {
@@ -26,6 +26,7 @@ export default function (config) {
     ),
   );
   config.addFilter("chapters", chapters);
+  config.addFilter("chapterPage", chapterPage);
   config.addFilter("biography", biography);
   config.addPassthroughCopy("src/assets");
   config.addGlobalData("analyticsOrigin", production.origin);

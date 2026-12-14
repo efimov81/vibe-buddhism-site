@@ -1,0 +1,14 @@
+{% from "components/journey-details.njk" import facts, lessons %}
+{% macro journeyCard(entry, words) %}
+  <article>
+    <img src="{{ entry.image | url }}" width="1200" height="800" loading="lazy"
+      alt="{{ entry.alt | escape }}">
+    <div>
+      {{ facts(entry, words) }}
+      <h2><a href="{{ entry.url | url }}">{{ entry.title | escape }}</a></h2>
+      <p>{{ entry.summary | escape }}</p>
+      {{ lessons(entry, words) }}
+      <a class="read" href="{{ entry.url | url }}">{{ words.read }} →</a>
+    </div>
+  </article>
+{% endmacro %}

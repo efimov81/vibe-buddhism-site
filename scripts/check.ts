@@ -6,6 +6,18 @@ import languages from "../src/_data/languages.json" with { type: "json" };
 import vibe from "../src/_data/vibe.json" with { type: "json" };
 import { slugPattern, language, languageCodes } from "../site.ts";
 
+const indexLayouts = new Map([
+  ["home", "vibe"],
+  ["projects", "project-list"],
+  ["articles", "article-list"],
+  ["path", "journey"],
+]);
+const entryLayouts = new Map([
+  ["projects", "project"],
+  ["articles", "article"],
+  ["path", "journey-chapter"],
+]);
+
 const orders = new Set<string>(),
   chapterGroups = new Map<string, string[]>();
 const ids = new Set<string>(),
@@ -20,6 +32,8 @@ for (const path of globSync("src/**/*.md")) {
   check(ui && path.startsWith("src" + ui.prefix), "lang");
   check(slugPattern.test(d.id), "id");
   check(existsSync("src/_includes/" + d.layout), "layout");
+  const layout = d.kind ? entryLayouts.get(d.kind) : indexLayouts.get(d.id);
+  check(d.layout === `layouts/${layout}.njk`, "layout for page type");
   check(!d.alias, "aliases must use pagination");
   const key = d.lang + "/" + d.id;
   check(!ids.has(key), "duplicate id");
@@ -28,18 +42,11 @@ for (const path of globSync("src/**/*.md")) {
   groups.set(d.id, d.kind);
   if (!d.draft) for (const key of ["title", "seoTitle", "seoDescription"]) requireText(key);
   if (!d.kind) {
-    check(
-      ["home", "projects", "articles", "path"].includes(d.id) && path.endsWith("/index.md"),
-      "page",
-    );
+    check(indexLayouts.has(d.id) && path.endsWith("/index.md"), "page");
     if (d.lang === "en" && d.id === "home") assert.deepEqual(d.routes, [ui.root, ui.prefix]);
     continue;
   }
-  check(
-    ["projects", "articles", "path"].includes(d.kind) &&
-      path.startsWith("src" + ui.prefix + d.kind + "/"),
-    "kind",
-  );
+  check(entryLayouts.has(d.kind) && path.startsWith("src" + ui.prefix + d.kind + "/"), "kind");
   check(typeof d.slug === "string" && slugPattern.test(d.slug) && d.slug !== "index", "slug");
   const url = ui.prefix + d.kind + "/" + d.slug + "/";
   check(!paths.has(url) && !d.permalink && !d.alias, "url");

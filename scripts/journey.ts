@@ -73,6 +73,17 @@ export function chapters(items: Entry[], lang: Language) {
     }));
 }
 
+export function chapterPage(items: Entry[], lang: Language, id: string) {
+  const entries = chapters(items, lang);
+  const index = entries.findIndex((entry) => entry.id === id);
+  if (index < 0) throw new Error(`Missing published chapter: ${lang}/${id}`);
+  return {
+    current: entries[index],
+    previous: entries[index - 1],
+    next: entries[index + 1],
+  };
+}
+
 export function biography(entries: ReturnType<typeof chapters>, lang: Language, full = false) {
   const ui = journey[lang];
   const lines = [(full ? "# " : "") + vibe[lang].name];

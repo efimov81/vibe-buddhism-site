@@ -1,5 +1,5 @@
 ---
-layout: portfolio.njk
+layout: layouts/article.njk
 kind: articles
 id: articles-impermanence-of-styles
 slug: "impermanence-of-styles"

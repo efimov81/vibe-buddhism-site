@@ -34,10 +34,10 @@
   {% endif %}
 </head>
 <body id="top">
-  {% include "header.njk" %}
+  {% include "components/header.njk" %}
   {{ content | safe }}
-  {% include "footer.njk" %}
-  {% include "consent.njk" %}
+  {% include "components/footer.njk" %}
+  {% include "components/consent.njk" %}
 
   <a class="back-to-top" href="#top" aria-label="Back to top" hidden>
     ↑

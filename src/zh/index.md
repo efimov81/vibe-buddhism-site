@@ -1,5 +1,5 @@
 ---
-layout: vibe.njk
+layout: layouts/vibe.njk
 id: home
 lang: zh-CN
 title: Vibe Buddhism

@@ -1,0 +1,61 @@
+@use "../abstracts/tokens" as t;
+
+.article-card {
+  container-type: inline-size;
+  border-top: t.$divider;
+  text-align: left;
+}
+
+.article-card a {
+  display: grid;
+  grid-template-columns: minmax(0, min(33%, 260px)) minmax(0, 1fr);
+  gap: t.$space-large;
+  padding: 18px 0;
+  color: var(--rust);
+
+  &:hover {
+    text-decoration: none;
+    color: t.$dark-rust;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 3px;
+  }
+}
+
+.article-card img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: 0;
+}
+
+.article-card h2 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(24px, 3vw, 28px);
+  line-height: 1.18;
+}
+
+.article-card p {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.article-card-meta {
+  color: t.$ink;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+@container (width < 26rem) {
+  .article-card a {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .article-card img {
+    max-width: 260px;
+  }
+}

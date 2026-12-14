@@ -1,0 +1,15 @@
+{% macro articleCard(item) %}
+  <article class="article-card">
+    <a href="{{ item.url | url | escape }}">
+      <img class="article-cover" src="{{ item.data.image | url | escape }}" alt="">
+      <div>
+        <h2>{{ item.data.title | escape }}</h2>
+        <p>{{ item.data.summary | escape }}</p>
+        <div class="article-card-meta">
+          <time datetime="{{ item.date.toISOString() }}">{{ item.date.toLocaleDateString(item.data.lang) }}</time>
+          {% if item.data.tags | length %} · {{ item.data.tags | join(", ") | escape }}{% endif %}
+        </div>
+      </div>
+    </a>
+  </article>
+{% endmacro %}

@@ -1,6 +1,7 @@
 ---
 layout: base.njk
 ---
+{% from "article-card.njk" import articleCard %}
 {% set ui = languages[lang] %}
 {% set isJourney = id == "path" or kind == "path" %}
 <main class="portfolio{% if isJourney %} journey{% endif %}">
@@ -19,18 +20,22 @@ layout: base.njk
       {% else %}
         <p>{{ tags | join(", ") | escape }}</p>
       {% endif %}
-      <img src="{{ image | url }}" alt="">
+      <img{% if kind == "articles" %} class="article-cover"{% endif %} src="{{ image | url }}" alt="">
       <div class="prose">{{ content | safe }}</div>
     {% else %}
       <p>{{ seoDescription }}</p>
       {% for item in collections.all | listing(id,lang) %}
-        <article class="listing-card">
-          <a href="{{ item.url | url }}">
-            <img src="{{ item.data.image | url }}" alt="">
-            <h2>{{ item.data.title | escape }}</h2>
-            <p>{{ item.data.summary | escape }}</p>
-          </a>
-        </article>
+        {% if id == "articles" %}
+          {{ articleCard(item) }}
+        {% else %}
+          <article class="listing-card">
+            <a href="{{ item.url | url }}">
+              <img src="{{ item.data.image | url }}" alt="">
+              <h2>{{ item.data.title | escape }}</h2>
+              <p>{{ item.data.summary | escape }}</p>
+            </a>
+          </article>
+        {% endif %}
       {% else %}
         <p>{{ ui.empty }}</p>
       {% endfor %}

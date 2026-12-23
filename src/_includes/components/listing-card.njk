@@ -1,4 +1,4 @@
-{% macro articleCard(item) %}
+{% macro listingCard(item, labels) %}
   <article class="article-card">
     <a href="{{ item.url | url | escape }}">
       <img class="article-cover" src="{{ item.data.image | url | escape }}" alt="">
@@ -7,7 +7,7 @@
         <p>{{ item.data.summary | escape }}</p>
         <div class="article-card-meta">
           <time datetime="{{ item.date.toISOString() }}">{{ item.date.toLocaleDateString(item.data.lang) }}</time>
-          {% if item.data.tags | length %} · {{ item.data.tags | join(", ") | escape }}{% endif %}
+          {% if labels | length %} · {{ labels | join(", ") | escape }}{% endif %}
         </div>
       </div>
     </a>

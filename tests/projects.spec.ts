@@ -9,6 +9,15 @@ for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const catalog = languages[lang].prefix.slice(1) + "projects/";
       await page.goto(catalog);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      for (const card of await page.locator("main article").all()) {
+        await expect(card.locator("time")).toBeVisible();
+        const image = await card.locator("img").boundingBox();
+        const title = await card.locator("h2").boundingBox();
+        if (!image || !title) throw new Error("Missing project image or title");
+        if (width === 390) expect(title.y).toBeGreaterThanOrEqual(image.y + image.height);
+        else expect(title.x).toBeGreaterThanOrEqual(image.x + image.width);
+      }
       for (const slug of projects) {
         await expect(page.locator(`article a[href$="/projects/${slug}/"]`)).toBeVisible();
       }

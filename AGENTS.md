@@ -1,20 +1,30 @@
-# Работа в репозитории
+# Project instructions
 
-- Следуйте docs/standards/FRONTEND_STANDARDS.md и docs/standards/CONTENT_STANDARDS.md.
-- Для SCSS следуйте [стандарту стилей](docs/standards/STYLES.md).
-- Храните исходные материалы в Git. Правьте src и client, не редактируйте и не коммитьте _site и node_modules.
-- Используйте общие Nunjucks-шаблоны, коллекции и каскад данных Eleventy.
-- Сохраняйте исходный дизайн, якоря, звук и события Vibe Buddhism. Не отправляйте тестовый трафик GA4.
-- Перед сдачей выполните npm run check, npm run build, npm run verify и npm test.
-- Публикация через GitHub Actions. Не выполняйте push и не меняйте удалённые настройки без указания владельца.
+- Read README.md before starting work.
+- Follow the standards referenced in README.md.
+- Use existing project tools and conventions.
+- Preserve unrelated functionality and user changes.
 
-## T004
+## DevBoard integration
 
-- Пишите клиентские модули в client на строгом TypeScript. Используйте расширение
-  .js в относительных импортах клиента. Для Node.js 24 используйте .ts и стираемые типы.
-- npm run check включает npm run typecheck для обеих сред. Не подавляйте ошибки
-  типов и линтера. В npm run build компиляция выполняется автоматически.
-- Общие шапка, меню, подвал и метаданные подключаются в base.njk. Интерактивная
-  главная использует vibe.njk, история проекта остаётся отдельным материалом.
-- Проверяйте технические статьи на tests/article.md в изолированной сборке.
-  Не переносите тестовые примеры в опубликованные материалы.
+- Project: `VBD`.
+- DevBoard API: `http://localhost:3201`.
+- Integration reference: `~/projects/devboard/docs/AGENT_INTEGRATION.md`.
+- Use existing local credentials. Never commit or expose secrets.
+- DevBoard is the primary backlog.
+
+### Workflow
+
+1. Read the issue, comments, history and attachments via API.
+2. Move the issue to `IN_PROGRESS`.
+3. Create `feature/ISSUE-KEY` from the intended target branch.
+4. Implement changes according to project standards.
+5. Run relevant checks and verify the result.
+6. Commit with the issue key and verify commit registration.
+7. Publish the MR using `devboard mr create ISSUE-KEY --target main` or update an existing MR.
+8. Publish the report, test results and worklog. Report actual token usage when available; never invent metrics.
+9. Move the issue to `REVIEW`.
+
+Only the owner approves, merges and authorizes push.
+
+If blocked, record the current state, failed checks and next step in the issue. Do not mark unfinished work as ready for review.

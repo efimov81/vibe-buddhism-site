@@ -1,0 +1,46 @@
+---
+layout: layouts/project.njk
+kind: projects
+id: "devboard"
+slug: "devboard"
+lang: en
+title: "DevBoard"
+summary: "Controlled software development with AI agents"
+date: 2026-12-23
+image: "/assets/devboard-cover.webp"
+status: "Working local engineering tool"
+technologies: ["Angular", "NestJS", "PostgreSQL", "Git"]
+repository: ""
+demo: ""
+seoTitle: "DevBoard — Controlled software development with AI agents"
+seoDescription: "DevBoard — AI development workflow management, Git review and merge requests. A local issue tracker with an agent API and human-controlled acceptance."
+draft: false
+---
+
+DevBoard is a local engineering workflow platform that brings established software development practices to AI-assisted coding. Agents perform implementation work while humans retain control over requirements, quality and integration.
+
+## Problem and solution
+
+Generating code quickly does not guarantee a manageable development process. Teams need persistent task context, reviewable changes, recorded test results and separation between unfinished work and stable code. DevBoard brings these activities into one workflow.
+
+## Capabilities
+
+- Project boards, issues, acceptance criteria, comments, attachments and history.
+- REST API for external agents to retrieve tasks and publish results.
+- Local Git integration with commit registration, change statistics and diff viewing.
+- Merge requests with cumulative branch diffs, version history and approval tied to a specific code revision.
+- CLI for publishing and safely integrating approved changes, including SHA and working-tree checks.
+- Worklogs for elapsed time, verification results and reported token usage; automatic token measurement is not claimed.
+- Signed webhooks when an issue enters REVIEW.
+
+## Engineering approach
+
+An agent retrieves requirements, works on a feature branch, runs checks and publishes commits, a merge request and a report. A human reviews and approves the changes and initiates the merge. Local Git operations belong to the CLI rather than the backend.
+
+DevBoard is used to develop itself. Its merge request functionality was published and reviewed through DevBoard, and real acceptance testing exposed a branch-dependent CLI installation issue that was resolved through standalone CLI distribution.
+
+## Technology stack
+
+Angular, TypeScript, NestJS, PostgreSQL, TypeORM, REST/OpenAPI, Node.js CLI, Git, diff2html, Docker Compose and Playwright. Database migrations, unit, integration and browser tests.
+
+**Status:** working local engineering tool, not a commercial SaaS platform.

@@ -1,13 +1,13 @@
 ---
 layout: layouts/base.njk
 ---
-{% from "components/project-card.njk" import projectCard %}
+{% from "components/listing-card.njk" import listingCard %}
 {% set ui = languages[lang] %}
 <main class="portfolio">
   <h1>{{ title | escape }}</h1>
   <p>{{ seoDescription }}</p>
   {% for item in collections.all | listing(id, lang) %}
-    {{ projectCard(item) }}
+    {{ listingCard(item, item.data.technologies) }}
   {% else %}
     <p>{{ ui.empty }}</p>
   {% endfor %}

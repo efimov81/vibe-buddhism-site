@@ -1,9 +1,0 @@
-{% macro projectCard(item) %}
-  <article class="listing-card">
-    <a href="{{ item.url | url }}">
-      <img src="{{ item.data.image | url }}" alt="">
-      <h2>{{ item.data.title | escape }}</h2>
-      <p>{{ item.data.summary | escape }}</p>
-    </a>
-  </article>
-{% endmacro %}

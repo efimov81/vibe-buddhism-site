@@ -30,6 +30,26 @@ for (const width of [390, 1440]) {
           0,
         );
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        const gallery = page.locator("[data-project-gallery]");
+        await expect(gallery).toHaveCount(1);
+        await expect(gallery.locator("h2")).not.toBeEmpty();
+        await expect(gallery.locator("figure")).toHaveCount(4);
+        await expect(gallery.locator("img[loading=lazy][alt]")).toHaveCount(4);
+        const columns = await gallery
+          .locator(".project-gallery-grid")
+          .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
+        expect(columns).toBe(width < 640 ? 1 : 2);
+        const firstImage = gallery.locator("a").first();
+        await firstImage.click();
+        const lightbox = page.locator(".pswp");
+        await expect(lightbox).toBeVisible();
+        const caption = lightbox.locator(".pswp-project-caption");
+        await expect(caption).not.toBeEmpty();
+        const initialCaption = await caption.innerText();
+        await page.keyboard.press("ArrowRight");
+        await expect(caption).not.toHaveText(initialCaption);
+        await page.keyboard.press("Escape");
+        await expect(lightbox).toBeHidden();
         for (const target of languageCodes) {
           if (target === lang) continue;
           const link = page.locator(`footer a[hreflang="${target}"]`);
@@ -38,6 +58,9 @@ for (const width of [390, 1440]) {
           );
         }
       }
+      await page.goto(catalog + "vibe-buddhism/");
+      await expect(page.locator("[data-project-gallery]")).toHaveCount(0);
+      await expect(page.locator("#project-gallery-title")).toHaveCount(0);
     });
   }
 }

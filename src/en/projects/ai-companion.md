@@ -14,6 +14,28 @@ repository: ""
 demo: ""
 seoTitle: "AI Companion — NPC — An AI character with memory and proactive behavior"
 seoDescription: "AI Companion — an AI character with memory, scheduling, voice and proactive messaging. An experiment in controlled LLM application behavior."
+galleryTitle: "Interface screenshots"
+gallery:
+  - image: "/assets/project-galleries/npc-1.png"
+    width: 1732
+    height: 790
+    caption: "Conversation and character state"
+    alt: "AI Companion showing a conversation and the character state panel"
+  - image: "/assets/project-galleries/npc-2.png"
+    width: 1530
+    height: 896
+    caption: "Conversation memory and context"
+    alt: "An AI Companion conversation with selected memory and generation context"
+  - image: "/assets/project-galleries/npc-3.png"
+    width: 1084
+    height: 877
+    caption: "Character and relationships"
+    alt: "An AI Companion character profile with habits, friends and conversation"
+  - image: "/assets/project-galleries/npc-4.png"
+    width: 1804
+    height: 893
+    caption: "Character schedule"
+    alt: "The character weekly schedule and availability periods"
 draft: false
 ---
 
@@ -32,6 +54,8 @@ A conventional chatbot reacts to user requests. This project explores a differen
 - Voice playback of replies in the active conversation using the browser Web Speech API.
 - Audio cues and system notifications respecting interface state and silent mode.
 - Diagnostics for scheduler decisions and notification delivery.
+
+<!-- project-gallery -->
 
 ## Engineering approach
 

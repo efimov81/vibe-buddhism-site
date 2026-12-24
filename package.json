@@ -35,5 +35,8 @@
     "new:article": "node scripts/new.ts articles",
     "verify": "NODE_ENV=production node scripts/verify.ts",
     "typecheck": "tsc --noEmit && tsc -p client --noEmit"
+  },
+  "dependencies": {
+    "photoswipe": "5.4.4"
   }
 }

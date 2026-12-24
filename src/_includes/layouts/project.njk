@@ -15,5 +15,10 @@ layout: layouts/base.njk
     <a href="{{ demo | escape }}">{{ ui.demo }}</a>
   {% endif %}
   <img src="{{ image | url }}" alt="">
-  <div class="prose">{{ content | safe }}</div>
+  {% set contentParts = content | splitGalleryContent %}
+  <div class="prose">{{ contentParts[0] | safe }}</div>
+  {% if gallery and gallery.length %}
+    {% include "components/project-gallery.njk" %}
+  {% endif %}
+  <div class="prose">{{ contentParts[1] | safe }}</div>
 </main>

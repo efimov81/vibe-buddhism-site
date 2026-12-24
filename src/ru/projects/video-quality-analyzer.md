@@ -16,11 +16,26 @@ seoTitle: "Video Quality Analyzer — Объективный анализ тех
 seoDescription: "Video Quality Analyzer — автоматизированный технический анализ видео и аудио, обнаружение дефектов, таймкоды и воспроизводимые отчёты."
 galleryTitle: "Скриншоты интерфейса"
 gallery:
-  - image: "/assets/project-galleries/screenshot-placeholder.svg"
-    width: 1200
-    height: 800
-    caption: "Заглушка — сюда добавить реальный скриншот"
-    alt: "Заглушка галереи; позже здесь будет реальный скриншот интерфейса"
+  - image: "/assets/project-galleries/video-quality-analyzer-1.png"
+    width: 941
+    height: 788
+    caption: "Очередь видео для анализа"
+    alt: "Страница загрузки видео и очередь заданий Video Quality Analyzer"
+  - image: "/assets/project-galleries/video-quality-analyzer-2.png"
+    width: 1005
+    height: 781
+    caption: "Добавление видео в очередь"
+    alt: "Добавление ссылки на видео и выбор автоматического анализа"
+  - image: "/assets/project-galleries/video-quality-analyzer-3.png"
+    width: 833
+    height: 810
+    caption: "Технический отчёт анализа"
+    alt: "Отчёт Video Quality Analyzer с измеренными и ожидаемыми параметрами видео"
+  - image: "/assets/project-galleries/video-quality-analyzer-4.png"
+    width: 775
+    height: 927
+    caption: "Результат анализа в Telegram"
+    alt: "Сообщение Telegram с результатами видеоанализа и найденными временными отметками"
 draft: false
 ---
 

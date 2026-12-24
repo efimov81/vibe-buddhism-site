@@ -33,17 +33,12 @@ for (const width of [390, 1440]) {
         const gallery = page.locator("[data-project-gallery]");
         await expect(gallery).toHaveCount(1);
         await expect(gallery.locator("h2")).not.toBeEmpty();
-        await expect(gallery.locator("figure")).toHaveCount(1);
-        await expect(gallery.locator("img[loading=lazy][alt]")).toHaveCount(1);
+        await expect(gallery.locator("figure")).toHaveCount(4);
+        await expect(gallery.locator("img[loading=lazy][alt]")).toHaveCount(4);
         const columns = await gallery
           .locator(".project-gallery-grid")
           .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
         expect(columns).toBe(width < 640 ? 1 : 2);
-        await gallery.locator(".project-gallery-grid").evaluate((grid) => {
-          const secondItem = grid.firstElementChild!.cloneNode(true) as HTMLElement;
-          secondItem.querySelector("a")!.dataset.caption = "Second gallery item";
-          grid.append(secondItem);
-        });
         const firstImage = gallery.locator("a").first();
         await firstImage.click();
         const lightbox = page.locator(".pswp");

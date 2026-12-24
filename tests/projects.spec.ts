@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 import languages from "../src/_data/languages.json" with { type: "json" };
 import { languageCodes } from "../site.ts";
-const projects = ["devboard", "ai-companion", "video-quality-analyzer"];
 const galleryCounts = { devboard: 5, "ai-companion": 4, "video-quality-analyzer": 4 };
+const projects = Object.keys(galleryCounts) as (keyof typeof galleryCounts)[];
 
 for (const width of [390, 1440]) {
   for (const lang of languageCodes) {

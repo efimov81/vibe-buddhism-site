@@ -36,6 +36,11 @@ gallery:
     height: 905
     caption: "Комментарии и Worklog задачи"
     alt: "Обсуждение задачи DevBoard и результаты проверок в Worklog"
+  - image: "/assets/project-galleries/devboard-5.png"
+    width: 1393
+    height: 656
+    caption: "AI-агент создал задачу через MCP"
+    alt: "ChatGPT создал задачу в DevBoard через MCP-интеграцию"
 draft: false
 ---
 

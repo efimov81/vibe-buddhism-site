@@ -36,6 +36,11 @@ gallery:
     height: 905
     caption: "任务评论与工作日志"
     alt: "DevBoard 任务讨论及工作日志中的验证结果"
+  - image: "/assets/project-galleries/devboard-5.png"
+    width: 1393
+    height: 656
+    caption: "AI 智能体通过 MCP 创建问题"
+    alt: "ChatGPT 通过 MCP 集成在 DevBoard 中创建任务"
 draft: false
 ---
 

@@ -36,6 +36,11 @@ gallery:
     height: 905
     caption: "Issue comments and worklog"
     alt: "A DevBoard issue discussion and verification results in its worklog"
+  - image: "/assets/project-galleries/devboard-5.png"
+    width: 1393
+    height: 656
+    caption: "AI agent creates an issue via MCP"
+    alt: "ChatGPT creates a task in DevBoard through the MCP integration"
 draft: false
 ---
 

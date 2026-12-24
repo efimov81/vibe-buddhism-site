@@ -33,7 +33,7 @@ for (const width of [390, 1440])
       await expect(page.locator("header nav [aria-current]")).toHaveText(ui.projects);
       await expect(page.locator(".prose h2")).toHaveCount(3);
       await expect(page.locator(".hero")).toHaveCount(0);
-      await page.click("[data-demo]");
+      await page.locator("header .brand").click();
       const v = vibe[lang];
       await expect(page.locator(".hero img")).toHaveJSProperty("complete", true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

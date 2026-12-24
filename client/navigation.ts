@@ -34,12 +34,12 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const legacy = document.querySelector<HTMLAnchorElement>("[data-demo]");
+const legacyHome = document.body.dataset.legacyHome;
 if (
-  legacy &&
+  legacyHome &&
   ["#truth", "#path", "#wisdom", "#oracle", "#founder", "#top"].includes(location.hash)
 ) {
-  location.replace(legacy.href + location.hash);
+  location.replace(new URL(legacyHome, location.href).href + location.hash);
 }
 
 const backToTop = document.querySelector<HTMLAnchorElement>(".back-to-top");

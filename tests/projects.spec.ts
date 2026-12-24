@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import languages from "../src/_data/languages.json" with { type: "json" };
 import { languageCodes } from "../site.ts";
 const projects = ["devboard", "ai-companion", "video-quality-analyzer"];
+const galleryCounts = { devboard: 5, "ai-companion": 4, "video-quality-analyzer": 4 };
 
 for (const width of [390, 1440]) {
   for (const lang of languageCodes) {
@@ -33,8 +34,8 @@ for (const width of [390, 1440]) {
         const gallery = page.locator("[data-project-gallery]");
         await expect(gallery).toHaveCount(1);
         await expect(gallery.locator("h2")).not.toBeEmpty();
-        await expect(gallery.locator("figure")).toHaveCount(4);
-        await expect(gallery.locator("img[loading=lazy][alt]")).toHaveCount(4);
+        await expect(gallery.locator("figure")).toHaveCount(galleryCounts[slug]);
+        await expect(gallery.locator("img[loading=lazy][alt]")).toHaveCount(galleryCounts[slug]);
         const columns = await gallery
           .locator(".project-gallery-grid")
           .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);

@@ -38,7 +38,7 @@
     <script type="module" src="{{ '/assets/journey.js' | url }}"></script>
   {% endif %}
 </head>
-<body id="top"{% if page.url == "/" %} data-site-root{% endif %}>
+<body id="top"{% if page.url == "/" %} data-site-root{% endif %}{% if id == "vibe-buddhism" %} data-legacy-home="{{ ui.root | url }}"{% endif %}>
   {% include "components/header.njk" %}
   {{ content | safe }}
   {% include "components/footer.njk" %}

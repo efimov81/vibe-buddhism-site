@@ -14,6 +14,28 @@ repository: ""
 demo: ""
 seoTitle: "Video Quality Analyzer — 客观的视频技术质量分析"
 seoDescription: "Video Quality Analyzer — 自动化音视频技术检测、缺陷识别、时间戳及可重复的分析报告。"
+galleryTitle: "界面截图"
+gallery:
+  - image: "/assets/project-galleries/video-quality-analyzer-1.png"
+    width: 941
+    height: 788
+    caption: "待分析视频队列"
+    alt: "Video Quality Analyzer 视频提交页面与任务队列"
+  - image: "/assets/project-galleries/video-quality-analyzer-2.png"
+    width: 1005
+    height: 781
+    caption: "将视频加入队列"
+    alt: "添加视频链接并选择自动分析"
+  - image: "/assets/project-galleries/video-quality-analyzer-3.png"
+    width: 833
+    height: 810
+    caption: "技术分析报告"
+    alt: "Video Quality Analyzer 报告，展示视频实测值与预期参数"
+  - image: "/assets/project-galleries/video-quality-analyzer-4.png"
+    width: 775
+    height: 927
+    caption: "Telegram 中的分析结果"
+    alt: "Telegram 消息中的视频分析结果与检测到的时间戳"
 draft: false
 ---
 
@@ -33,6 +55,8 @@ Video Quality Analyzer 是一个 API 优先的视频自动检测工具，依据�
 - 保存分析结果和所使用的配置版本。
 - 通过 API 提供包含测量值和时间戳的结构化报告。
 - Angular Web 界面及基于 OpenAPI 的接口契约。
+
+<!-- project-gallery -->
 
 ## 可验证性与工程实践
 

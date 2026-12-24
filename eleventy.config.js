@@ -34,6 +34,9 @@ export default function (config) {
     if (data.draft) return false;
   });
   config.addFilter("absolute", absolute);
+  config.addFilter("splitGalleryContent", (content) =>
+    String(content).split("<!-- project-gallery -->"),
+  );
   config.addFilter("translations", (items, id) =>
     items.filter((i) => i.data.id === id).sort((a, b) => a.data.lang.localeCompare(b.data.lang)),
   );

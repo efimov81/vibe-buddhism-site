@@ -14,6 +14,28 @@ repository: ""
 demo: ""
 seoTitle: "AI Companion — NPC — AI-персонаж с памятью и инициативным поведением"
 seoDescription: "AI Companion — AI-персонаж с памятью, расписанием, голосом и инициативными сообщениями. Эксперимент с управляемым поведением LLM-приложения."
+galleryTitle: "Скриншоты интерфейса"
+gallery:
+  - image: "/assets/project-galleries/ai-companion-1.png"
+    width: 1732
+    height: 790
+    caption: "Диалог и состояние персонажа"
+    alt: "Интерфейс AI Companion с диалогом и панелью состояния персонажа"
+  - image: "/assets/project-galleries/ai-companion-2.png"
+    width: 1530
+    height: 896
+    caption: "Память и контекст диалога"
+    alt: "Диалог AI Companion с выбранной памятью и контекстом генерации"
+  - image: "/assets/project-galleries/ai-companion-3.png"
+    width: 1084
+    height: 877
+    caption: "Персонаж и отношения"
+    alt: "Карточка персонажа AI Companion с привычками, друзьями и диалогом"
+  - image: "/assets/project-galleries/ai-companion-4.png"
+    width: 1804
+    height: 893
+    caption: "Расписание персонажа"
+    alt: "Настройка недельного расписания и периодов доступности персонажа"
 draft: false
 ---
 
@@ -32,6 +54,8 @@ AI Companion — экспериментальное приложение для 
 - Голосовое озвучивание ответов в активном диалоге через браузерный Web Speech API.
 - Звуковые сигналы и системные уведомления с учётом состояния интерфейса и режима тишины.
 - Диагностика решений планировщика и доставки уведомлений.
+
+<!-- project-gallery -->
 
 ## Инженерный подход
 

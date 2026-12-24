@@ -1,4 +1,5 @@
 node_modules/
+src/assets/photoswipe/
 _site/
 test-results/
 playwright-report/

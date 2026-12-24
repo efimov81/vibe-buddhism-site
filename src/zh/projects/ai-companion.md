@@ -14,6 +14,28 @@ repository: ""
 demo: ""
 seoTitle: "AI Companion — NPC — 具有记忆与主动行为的 AI 角色"
 seoDescription: "AI Companion — 具有记忆、日程、语音和主动消息能力的 AI 角色，探索可控的大语言模型应用行为。"
+galleryTitle: "界面截图"
+gallery:
+  - image: "/assets/project-galleries/ai-companion-1.png"
+    width: 1732
+    height: 790
+    caption: "对话与角色状态"
+    alt: "AI Companion 对话界面与角色状态面板"
+  - image: "/assets/project-galleries/ai-companion-2.png"
+    width: 1530
+    height: 896
+    caption: "对话记忆与上下文"
+    alt: "AI Companion 对话及选中的记忆和生成上下文"
+  - image: "/assets/project-galleries/ai-companion-3.png"
+    width: 1084
+    height: 877
+    caption: "角色与关系"
+    alt: "AI Companion 角色资料，展示习惯、朋友和对话"
+  - image: "/assets/project-galleries/ai-companion-4.png"
+    width: 1804
+    height: 893
+    caption: "角色日程"
+    alt: "角色每周日程与可用时段设置"
 draft: false
 ---
 
@@ -32,6 +54,8 @@ AI Companion 是一个实验性应用，探索超越被动问答的 AI 角色交
 - 使用浏览器 Web Speech API 在当前对话中播放语音回复。
 - 根据界面状态和静音模式控制提示音及系统通知。
 - 调度决策和通知发送诊断。
+
+<!-- project-gallery -->
 
 ## 工程实践
 

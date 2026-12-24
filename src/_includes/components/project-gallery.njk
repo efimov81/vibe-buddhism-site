@@ -1,0 +1,13 @@
+<section class="project-gallery" data-project-gallery aria-labelledby="project-gallery-title">
+  <h2 id="project-gallery-title">{{ galleryTitle | escape }}</h2>
+  <div class="project-gallery-grid">
+    {% for item in gallery %}
+      <figure class="project-gallery-item">
+        <a href="{{ item.image | url }}" data-pswp-width="{{ item.width }}" data-pswp-height="{{ item.height }}" data-caption="{{ item.caption | escape }}">
+          <img src="{{ item.image | url }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.alt | escape }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>{{ item.caption | escape }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>

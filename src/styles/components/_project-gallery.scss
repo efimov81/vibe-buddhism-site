@@ -1,0 +1,73 @@
+.project-gallery {
+  margin: 3rem 0;
+  text-align: left;
+}
+
+.project-gallery h2 {
+  margin-bottom: 1.25rem;
+}
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.project-gallery-item {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-gallery-item a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111;
+}
+
+.project-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  transition: transform 180ms ease;
+}
+
+.project-gallery-item a:hover img,
+.project-gallery-item a:focus-visible img {
+  transform: scale(1.025);
+}
+
+.project-gallery-item figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted, #68645e);
+  font-size: 0.9rem;
+}
+
+.pswp-project-caption {
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  width: fit-content;
+  max-width: min(90vw, 48rem);
+  margin: auto;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  background: #111c;
+  color: white;
+  text-align: center;
+}
+
+@media (width <= 640px) {
+  .project-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery-item img {
+    transition: none;
+  }
+}

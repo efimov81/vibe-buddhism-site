@@ -9,11 +9,12 @@ layout: layouts/base.njk
   {% if repository %}
     <a href="{{ repository | escape }}">{{ ui.repository }}</a>
   {% endif %}
-  {% if id == "vibe-buddhism" %}
-    <a class="cta" data-demo href="{{ ui.root | url }}">{{ ui.demo }} →</a>
-  {% elif demo %}
-    <a href="{{ demo | escape }}">{{ ui.demo }}</a>
-  {% endif %}
+  
   <img src="{{ image | url }}" alt="">
-  <div class="prose">{{ content | safe }}</div>
+  {% set contentParts = content | splitGalleryContent %}
+  <div class="prose">{{ contentParts[0] | safe }}</div>
+  {% if gallery and gallery.length %}
+    {% include "components/project-gallery.njk" %}
+  {% endif %}
+  <div class="prose">{{ contentParts[1] | safe }}</div>
 </main>

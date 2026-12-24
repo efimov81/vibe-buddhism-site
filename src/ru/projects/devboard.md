@@ -14,6 +14,33 @@ repository: ""
 demo: ""
 seoTitle: "DevBoard — Управляемая разработка с AI-агентами"
 seoDescription: "DevBoard — управление AI-разработкой, Git review и Merge Requests. Локальный трекер задач с API для AI-агентов и контролируемым процессом приёмки."
+galleryTitle: "Скриншоты интерфейса"
+gallery:
+  - image: "/assets/project-galleries/devboard-1.png"
+    width: 1130
+    height: 908
+    caption: "Проекты DevBoard"
+    alt: "Список инженерных проектов в DevBoard"
+  - image: "/assets/project-galleries/devboard-2.png"
+    width: 1269
+    height: 905
+    caption: "Доска задач DevBoard"
+    alt: "Доска проекта DevBoard с задачами в колонках статусов"
+  - image: "/assets/project-galleries/devboard-3.png"
+    width: 1274
+    height: 907
+    caption: "Карточка задачи с Markdown и историей"
+    alt: "Карточка задачи DevBoard с Markdown-описанием, Git-коммитом и историей"
+  - image: "/assets/project-galleries/devboard-4.png"
+    width: 1268
+    height: 905
+    caption: "Комментарии и Worklog задачи"
+    alt: "Обсуждение задачи DevBoard и результаты проверок в Worklog"
+  - image: "/assets/project-galleries/devboard-5.png"
+    width: 1393
+    height: 656
+    caption: "AI-агент создал задачу через MCP"
+    alt: "ChatGPT создал задачу в DevBoard через MCP-интеграцию"
 draft: false
 ---
 
@@ -32,6 +59,8 @@ DevBoard — локальная платформа организации инж
 - CLI для публикации и безопасной интеграции одобренных изменений; проверка актуальности SHA и состояния рабочей директории.
 - Worklog с длительностью работы, результатами проверок и полями для фактического расхода токенов. Автоматическое измерение токенов не заявляется.
 - Подписанные вебхуки при переводе задачи в REVIEW.
+
+<!-- project-gallery -->
 
 ## Инженерный подход
 

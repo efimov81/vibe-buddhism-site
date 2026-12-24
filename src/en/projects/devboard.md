@@ -16,26 +16,11 @@ seoTitle: "DevBoard — Controlled software development with AI agents"
 seoDescription: "DevBoard — AI development workflow management, Git review and merge requests. A local issue tracker with an agent API and human-controlled acceptance."
 galleryTitle: "Interface screenshots"
 gallery:
-  - image: "/assets/project-galleries/devboard-1.png"
-    width: 1130
-    height: 908
-    caption: "DevBoard projects"
-    alt: "A list of engineering projects in DevBoard"
-  - image: "/assets/project-galleries/devboard-2.png"
-    width: 1269
-    height: 905
-    caption: "DevBoard issue board"
-    alt: "The DevBoard project board with issues grouped by status"
-  - image: "/assets/project-galleries/devboard-3.png"
-    width: 1274
-    height: 907
-    caption: "Issue details with Markdown and history"
-    alt: "A DevBoard issue page with Markdown details, a Git commit and audit history"
-  - image: "/assets/project-galleries/devboard-4.png"
-    width: 1268
-    height: 905
-    caption: "Issue comments and worklog"
-    alt: "A DevBoard issue discussion and verification results in its worklog"
+  - image: "/assets/project-galleries/screenshot-placeholder.svg"
+    width: 1200
+    height: 800
+    caption: "Placeholder — add a real screenshot here"
+    alt: "Gallery placeholder; a real interface screenshot will go here"
 draft: false
 ---
 

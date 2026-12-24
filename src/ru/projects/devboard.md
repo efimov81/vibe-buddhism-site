@@ -16,26 +16,11 @@ seoTitle: "DevBoard — Управляемая разработка с AI-аге
 seoDescription: "DevBoard — управление AI-разработкой, Git review и Merge Requests. Локальный трекер задач с API для AI-агентов и контролируемым процессом приёмки."
 galleryTitle: "Скриншоты интерфейса"
 gallery:
-  - image: "/assets/project-galleries/devboard-1.png"
-    width: 1130
-    height: 908
-    caption: "Проекты DevBoard"
-    alt: "Список инженерных проектов в DevBoard"
-  - image: "/assets/project-galleries/devboard-2.png"
-    width: 1269
-    height: 905
-    caption: "Доска задач DevBoard"
-    alt: "Доска проекта DevBoard с задачами в колонках статусов"
-  - image: "/assets/project-galleries/devboard-3.png"
-    width: 1274
-    height: 907
-    caption: "Карточка задачи с Markdown и историей"
-    alt: "Карточка задачи DevBoard с Markdown-описанием, Git-коммитом и историей"
-  - image: "/assets/project-galleries/devboard-4.png"
-    width: 1268
-    height: 905
-    caption: "Комментарии и Worklog задачи"
-    alt: "Обсуждение задачи DevBoard и результаты проверок в Worklog"
+  - image: "/assets/project-galleries/screenshot-placeholder.svg"
+    width: 1200
+    height: 800
+    caption: "Заглушка — сюда добавить реальный скриншот"
+    alt: "Заглушка галереи; позже здесь будет реальный скриншот интерфейса"
 draft: false
 ---
 

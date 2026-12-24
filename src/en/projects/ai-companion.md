@@ -16,26 +16,11 @@ seoTitle: "AI Companion — NPC — An AI character with memory and proactive be
 seoDescription: "AI Companion — an AI character with memory, scheduling, voice and proactive messaging. An experiment in controlled LLM application behavior."
 galleryTitle: "Interface screenshots"
 gallery:
-  - image: "/assets/project-galleries/npc-1.png"
-    width: 1732
-    height: 790
-    caption: "Conversation and character state"
-    alt: "AI Companion showing a conversation and the character state panel"
-  - image: "/assets/project-galleries/npc-2.png"
-    width: 1530
-    height: 896
-    caption: "Conversation memory and context"
-    alt: "An AI Companion conversation with selected memory and generation context"
-  - image: "/assets/project-galleries/npc-3.png"
-    width: 1084
-    height: 877
-    caption: "Character and relationships"
-    alt: "An AI Companion character profile with habits, friends and conversation"
-  - image: "/assets/project-galleries/npc-4.png"
-    width: 1804
-    height: 893
-    caption: "Character schedule"
-    alt: "The character weekly schedule and availability periods"
+  - image: "/assets/project-galleries/screenshot-placeholder.svg"
+    width: 1200
+    height: 800
+    caption: "Placeholder — add a real screenshot here"
+    alt: "Gallery placeholder; a real interface screenshot will go here"
 draft: false
 ---
 

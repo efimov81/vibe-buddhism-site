@@ -16,26 +16,11 @@ seoTitle: "AI Companion — NPC — 具有记忆与主动行为的 AI 角色"
 seoDescription: "AI Companion — 具有记忆、日程、语音和主动消息能力的 AI 角色，探索可控的大语言模型应用行为。"
 galleryTitle: "界面截图"
 gallery:
-  - image: "/assets/project-galleries/npc-1.png"
-    width: 1732
-    height: 790
-    caption: "对话与角色状态"
-    alt: "AI Companion 对话界面与角色状态面板"
-  - image: "/assets/project-galleries/npc-2.png"
-    width: 1530
-    height: 896
-    caption: "对话记忆与上下文"
-    alt: "AI Companion 对话及选中的记忆和生成上下文"
-  - image: "/assets/project-galleries/npc-3.png"
-    width: 1084
-    height: 877
-    caption: "角色与关系"
-    alt: "AI Companion 角色资料，展示习惯、朋友和对话"
-  - image: "/assets/project-galleries/npc-4.png"
-    width: 1804
-    height: 893
-    caption: "角色日程"
-    alt: "角色每周日程与可用时段设置"
+  - image: "/assets/project-galleries/screenshot-placeholder.svg"
+    width: 1200
+    height: 800
+    caption: "占位图 — 请在此添加真实界面截图"
+    alt: "画廊占位图；此处稍后将添加真实界面截图"
 draft: false
 ---
 

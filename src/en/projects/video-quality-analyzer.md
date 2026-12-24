@@ -16,26 +16,11 @@ seoTitle: "Video Quality Analyzer — Objective technical video quality analysis
 seoDescription: "Video Quality Analyzer — automated technical video and audio inspection, defect detection, timestamps and reproducible reports."
 galleryTitle: "Interface screenshots"
 gallery:
-  - image: "/assets/project-galleries/vqa-0.png"
-    width: 941
-    height: 788
-    caption: "Video analysis queue"
-    alt: "Video Quality Analyzer video intake page and job queue"
-  - image: "/assets/project-galleries/vqa-1.png"
-    width: 1005
-    height: 781
-    caption: "Adding a video to the queue"
-    alt: "Adding a video link and selecting automatic analysis"
-  - image: "/assets/project-galleries/vqa-2.png"
-    width: 833
-    height: 810
-    caption: "Technical analysis report"
-    alt: "A Video Quality Analyzer report with measured and expected video properties"
-  - image: "/assets/project-galleries/vqa-3.png"
-    width: 775
-    height: 927
-    caption: "Analysis result in Telegram"
-    alt: "A Telegram message with video analysis results and detected timestamps"
+  - image: "/assets/project-galleries/screenshot-placeholder.svg"
+    width: 1200
+    height: 800
+    caption: "Placeholder — add a real screenshot here"
+    alt: "Gallery placeholder; a real interface screenshot will go here"
 draft: false
 ---
 
